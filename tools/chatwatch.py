@@ -2,7 +2,7 @@
 """chatwatch.py - watch live Twitch/Kick chat and log hype spikes (key moments).
 
 Usage:
-  python3 tools/chatwatch.py twitch:kaicenat youtube:@KaiCenatLive [--ratio 5] [--out notes/moments]
+  python3 tools/chatwatch.py twitch:somestreamer youtube:@SomeStreamer [--ratio 5] [--out notes/moments]
 
 Stdlib only, so it also runs on GitHub Actions. Twitch chat is read anonymously
 over IRC; Kick chat over its public Pusher websocket (currently broken: key
@@ -377,7 +377,7 @@ def run_youtube(handle, det, stop, interval=45):
 def main():
     global RATIO
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("channels", nargs="+", help="platform:channel, e.g. twitch:kaicenat kick:xqc")
+    ap.add_argument("channels", nargs="+", help="platform:channel, e.g. twitch:somestreamer kick:otherstreamer")
     ap.add_argument("--out", default=os.path.join(os.path.dirname(__file__), "..", "notes", "moments"))
     ap.add_argument("--hours", type=float, default=0, help="stop after N hours (0 = run until Ctrl+C)")
     ap.add_argument("--ratio", type=float, default=RATIO, help=f"spike = N x baseline (default {RATIO})")

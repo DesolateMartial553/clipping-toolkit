@@ -13,7 +13,7 @@ Checklist flags (see ~/.claude/skills/clipper/SKILL.md "Clip quality bar"):
   --loudnorm    normalize audio toward -14 LUFS instead of shipping raw stream levels
   --tag         small creator/context identifier, top-left, shown for the first couple seconds
   --watermark   persistent low-opacity channel handle, bottom-right, whole clip (burned-in TEXT)
-  --namecard    on-screen name/subject card at a specific reveal beat (e.g. "858.5:SOUTH LAKE TAHOE, USA")
+  --namecard    on-screen name/subject card at a specific reveal beat (e.g. "858.5:PARIS, FRANCE")
   --cta         lightweight end-card text shown over the last couple seconds
   --emphasize   source time window (e.g. "858,861") whose caption word renders bigger/bolder
   --image-watermark  a supplied transparent PNG/AVIF, overlaid untouched for the whole clip —
@@ -23,7 +23,7 @@ Checklist flags (see ~/.claude/skills/clipper/SKILL.md "Clip quality bar"):
                       this script already reserves) at ~55% of canvas width.
 
 --draft renders at quarter area (540x960) with the ultrafast preset, for fast timing/overlay
-checks on this machine's 2-core CPU (no GPU). Not for posting — always do the final render
+checks on slow or GPU-less machines. Not for posting — always do the final render
 without --draft once the cut is approved.
 """
 import argparse, json, subprocess, tempfile, textwrap

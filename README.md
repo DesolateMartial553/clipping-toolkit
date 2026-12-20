@@ -1,6 +1,6 @@
 # Clipping Toolkit
 
-Everything I use to turn long videos and streams into short vertical clips (YouTube Shorts, TikTok, Instagram Reels): find the moment, transcribe it, cut it to 9:16 with captions and overlays, and post it. All local, all command line, built on `ffmpeg`.
+Everything needed to turn long videos and streams into short vertical clips (YouTube Shorts, TikTok, Instagram Reels): find the moment, transcribe it, cut it to 9:16 with captions and overlays, and post it. All local, all command line, built on `ffmpeg`.
 
 **Start here:** [What's in the box](#whats-in-the-box) → [Install](#install) → [The workflow, step by step](#the-workflow-step-by-step). Deeper material is in [`docs/`](docs/).
 
@@ -15,11 +15,11 @@ Everything I use to turn long videos and streams into short vertical clips (YouT
 | [`tools/cut.sh`](#cutsh-the-quick-cutter) | A tiny, fast 9:16 cutter with simple burned-in subtitles. For quick tests when you don't need the full treatment. | ffmpeg |
 | [`tools/jumpcut.py`](#jumpcutpy-remove-the-dead-bits) | Stitches the parts you keep (and drops the rest) into one video, and re-times the word file to match. | ffmpeg, Python |
 | [`tools/chatwatch.py`](#chatwatchpy-find-moments-from-live-chat) | Watches live Twitch / YouTube chat and logs hype spikes, so you know where the best moments were without watching the whole stream. | Python only |
-| [`claude-skill/clipper/`](#the-clipper-claude-skill) | A Claude Code skill: the full operating manual (clip selection rules, quality checklist, posting routine, analytics) that Claude loads when you run `/clipper`. | Claude Code |
+| [`claude-skill/clipper/`](#the-clipper-claude-skill) | A Claude Code skill: a full operating manual (clip selection rules, quality checklist, posting routine, analytics) that Claude loads when you run `/clipper`. | Claude Code |
 | [`docs/`](docs/) | Written guides: the clip-quality playbook and notes from reference videos. | none |
 | [`setup.sh`](setup.sh) | One-time setup script. | bash |
 
-Not included on purpose: source footage, finished clips, channel logins and analytics. Those stay on your machine.
+Not included: source footage, finished clips, logins or analytics. Those stay on your own machine.
 
 ---
 
@@ -116,10 +116,10 @@ What it does for you:
 | --- | --- |
 | `--words FILE` | Word timings from `transcribe.py`. Required unless you pass `--no-captions`. |
 | `--hook "TEXT"` | Big card over the first ~2 seconds. `--hook-dur` changes the length. |
-| `--tag "TEXT"` | Small creator/context label, top-left, first 2.5s ("N3ON x GUEST"). |
+| `--tag "TEXT"` | Small creator/context label, top-left, first 2.5s ("STREAMER x GUEST"). |
 | `--watermark "TEXT"` | Faint channel handle, bottom-right, the whole clip. |
 | `--image-watermark PATH` | Overlay a supplied PNG untouched (when a campaign gives you its own watermark). Also `--image-watermark-pos "x,y"` and `--image-watermark-scale`. |
-| `--namecard "TIME:TEXT"` | Title card at a source time, for a reveal ("858.5:SOUTH LAKE TAHOE, USA"). |
+| `--namecard "TIME:TEXT"` | Title card at a source time, for a reveal ("858.5:PARIS, FRANCE"). |
 | `--cta "TEXT"` | End card over the last 2.5s. A question beats "follow for more". |
 | `--emphasize T0,T1` | Make the caption word in that source-time window bigger (the payoff word). |
 | `--zoom-at T1,T2,...` | Put the zoom (and whoosh) on the real hype beats instead of a fixed timer. |
@@ -133,9 +133,9 @@ What it does for you:
 A fully dressed example:
 ```bash
 .venv/bin/python tools/clip.py raw/ep12.mp4 858 884 clips/ep12-a.mp4 \
-  --words raw/ep12.words.json --hook "He thought Turkey... it's the USA" \
-  --tag "N3ON x CURIOUS MIKE" --watermark "@AlphaClipzKing" \
-  --namecard "871.5:SOUTH LAKE TAHOE" --emphasize 870,872 \
+  --words raw/ep12.words.json --hook "He thought Italy... it's France" \
+  --tag "STREAMER x GUEST" --watermark "@YourChannel" \
+  --namecard "871.5:PARIS, FRANCE" --emphasize 870,872 \
   --zoom-at 871.5 --loudnorm --no-sfx --cta "Who's right? Comment"
 ```
 
@@ -159,7 +159,7 @@ Keeps the listed second-ranges, joins them, and writes `OUT.mp4` plus `OUT.words
 
 ### chatwatch.py: find moments from live chat
 ```bash
-python3 tools/chatwatch.py twitch:kaicenat youtube:@KaiCenatLive --ratio 5 --hours 4
+python3 tools/chatwatch.py twitch:somestreamer youtube:@SomeStreamer --ratio 5 --hours 4
 ```
 Counts chat messages per second and compares each second with the channel's own recent baseline, so a huge chat and a small one are judged fairly. Hype words (KEKW, LUL, "clip it", W, ...) count extra. When a burst crosses `--ratio` times the baseline it logs a moment and suggests starting the clip ~25s earlier, because chat reacts 5 to 15 seconds late.
 
@@ -169,25 +169,25 @@ Counts chat messages per second and compares each second with the channel's own 
 - Output goes to `notes/moments/`. Times are UTC, so map them to the VOD using its start time.
 
 ### The `/clipper` Claude skill
-`claude-skill/clipper/SKILL.md` is the full playbook as a Claude Code skill. With it installed, typing `/clipper` makes Claude behave as a clip-channel assistant: it reads your tracker, applies the selection filter and quality bar, drives the tools above, and follows the posting and analytics routines.
+`claude-skill/clipper/SKILL.md` is the full playbook as a Claude Code skill. With it installed, typing `/clipper` makes Claude act as a clip-channel assistant: it reads your tracker, applies the selection filter and quality bar, drives the tools above, and follows the posting and analytics routines.
 
 Install:
 ```bash
 mkdir -p ~/.claude/skills/clipper
 cp claude-skill/clipper/SKILL.md ~/.claude/skills/clipper/
 ```
-It expects this toolkit at `~/Work-Projects/youtube/` and a progress tracker at `notes/progress.md`. Search the file for `Work-Projects/youtube` and change the path if yours differs. It also names my own channel, campaigns and brand: swap in yours.
+It's written to be generic: it expects a `progress.md` tracker file in your project (it creates one if missing). Edit the brand name, handle and platform list at the top to match your own accounts.
 
 ---
 
 ## Docs
 
 - [`docs/clip-playbook.md`](docs/clip-playbook.md): how to choose moments, write hooks, the quality checklist, posting routine, and the copyright and originality risks.
-- [`docs/reference-video-learnings.md`](docs/reference-video-learnings.md): what worked in the reference videos I studied, and what to build next.
+- [`docs/reference-video-learnings.md`](docs/reference-video-learnings.md): what worked in successful reference videos, and what to build next.
 
 ## Related
 
-[`youtube-agent-skill`](https://github.com/Jakeschincariol/youtube-agent-skill) by Jake Schincariol (MIT): eleven Claude skills for scripts, titles, retention and Shorts planning. I use it alongside this but it isn't copied here. Install it from its own page.
+[`youtube-agent-skill`](https://github.com/Jakeschincariol/youtube-agent-skill) by Jake Schincariol (MIT): eleven Claude skills for scripts, titles, retention and Shorts planning. It works well alongside this toolkit but isn't copied here. Install it from its own page.
 
 ## Troubleshooting
 

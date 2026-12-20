@@ -1,6 +1,6 @@
 # Clip playbook
 
-The rules I follow, in the order I use them. They come from the numbers on a real channel: of 17 Shorts, three got about 90% of all views. Treat them as strong hypotheses from a small sample, not laws.
+A working method, in the order you use it. It comes from watching a small channel's numbers, where a few clips got most of the views. Treat it as strong hypotheses from a small sample, not laws.
 
 ## 1. Choose the moment (before you cut anything)
 
@@ -9,16 +9,16 @@ Cut a moment only if it has at least one of:
 1. **An argument or disagreement** between two people ("who's right?"). This is the biggest lever for comments.
 2. **A take or a number** said outright: a figure or claim someone could disagree with.
 3. **A vulnerable or contrarian admission** ("I'm still scared of falling off").
-4. **A wrong guess with a payoff** ("he thought Turkey... it's the USA").
+4. **A wrong guess with a payoff** ("he thought Italy... it's France").
 
-Reject pure explanations, long stories, "here's how X works", and anything whose hook is only a label. What the winners shared was tension, an admission, or a wrong guess with a payoff.
+Reject pure explanations, long stories, "here's how X works", and anything whose hook is only a label. The top performers shared tension, an admission, or a wrong guess with a payoff.
 
 Don't trust a source guide's timestamps. Transcribe a wider window, then confirm the quote really exists before you build. The hook text must be supported by what is actually said.
 
 ## 2. Hook and title
 
 - A hook is **a gap or an admission, never a label.** "He admits..." / "He thought X... it's Y" / the quote itself / "Who's right?"
-- A bare label ("The #9 travel spot of 2027") got 5 views.
+- A bare label ("The #9 travel spot of 2027") did far worse than clips with a gap or admission.
 - Titles: hook first, under about 60 characters, subject's name where it fits.
 - Don't write "you'll NEVER guess". It's a label with extra steps.
 - Draft the title and the cover frame before you call a clip ready.
@@ -62,7 +62,7 @@ A campaign's own rules always beat this list.
 
 ## 6. Weekly review
 
-For every Short, pull views, comments, engaged views, average view duration, traffic sources and top geographies. Compare each clip's hook type against its views and write down what you see. Keep it humble: one clip got about 60 times the views of its same-recipe siblings, so much of success is the feed's test-audience lottery. Don't over-tune the edit because of one hit.
+For every Short, pull views, comments, engaged views, average view duration, traffic sources and top geographies. Compare each clip's hook type against its views and write down what you see. Keep it humble: one clip can get many times the views of siblings made with the same recipe, so much of success is the feed's test-audience lottery. Don't over-tune the edit because of one hit.
 
 ## 7. Risks you must know about
 
