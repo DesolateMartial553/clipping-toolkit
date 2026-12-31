@@ -145,10 +145,7 @@ def probe(path):
     duration      seconds, or None if the file doesn't say
     early         seconds to start reading before a cut (see below)"""
     p = existing(path)
-    out, _ = run([ffprobe(), "-v", "error", "-show_entries",
-                  "stream=index,codec_type,width,height,start_time,duration:stream_disposition=attached_pic"
-                  ":side_data=rotation:format=format_name,start_time,duration", "-of", "json", p],
-                 f"reading {path}")
+    out, _ = run([ffprobe(), "-v", "error", "-show_streams", "-show_format", "-of", "json", p], f"reading {path}")
     d = json.loads(out)
     info = {"w": None, "h": None, "video": None, "late": 0.0, "audio": False}
     whole = d.get("format", {})
