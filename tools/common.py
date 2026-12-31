@@ -147,7 +147,7 @@ def probe(path):
     p = existing(path)
     out, _ = run([ffprobe(), "-v", "error", "-show_entries",
                   "stream=index,codec_type,width,height,start_time,duration:stream_disposition=attached_pic"
-                  ":stream_side_data=rotation:format=format_name,start_time,duration", "-of", "json", p],
+                  ":side_data=rotation:format=format_name,start_time,duration", "-of", "json", p],
                  f"reading {path}")
     d = json.loads(out)
     info = {"w": None, "h": None, "video": None, "late": 0.0, "audio": False}

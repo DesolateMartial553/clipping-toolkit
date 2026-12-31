@@ -99,9 +99,9 @@ def check_rest():
         report(True, f"OpenCode {version[0]}", "" if int(version[1]) >= 2 else "that's the old version 1. The guide shows how to get version 2")
     elif not shutil.which("claude"):
         report(None, "no AI assistant found (OpenCode or Claude Code)", "optional: every tool here also works by hand")
-    ours = (ROOT / ".claude/skills/clipper/SKILL.md").read_text(encoding="utf-8").split()
+    ours = ROOT / ".claude/skills/clipper/SKILL.md"
     for mine in (Path.home() / ".config/opencode/skills/clipper/SKILL.md", Path.home() / ".claude/skills/clipper/SKILL.md"):
-        if mine.is_file() and mine.read_text(encoding="utf-8").split() != ours:
+        if ours.is_file() and mine.is_file() and mine.read_text(encoding="utf-8").split() != ours.read_text(encoding="utf-8").split():
             report(None, f"you have your own /clipper: {mine}", "it is used instead of the one in this folder. Fine if you wrote it yourself; if an older version\n         of this toolkit put it there, remove it")
 
 

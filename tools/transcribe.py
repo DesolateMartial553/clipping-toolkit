@@ -93,6 +93,7 @@ def main():
     exe = ffmpeg()
 
     os.environ.setdefault("HF_HUB_DISABLE_SYMLINKS_WARNING", "1")
+    os.environ.setdefault("HF_HUB_VERBOSITY", "error")    # it would ask for a login that nobody needs
     try:
         from faster_whisper import WhisperModel
     except ImportError:

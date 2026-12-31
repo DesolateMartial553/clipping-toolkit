@@ -21,6 +21,16 @@ SPEECH = "I was sure this was Italy. The signs, the cars, everything looked like
 RAW = ROOT / "raw" / "end-to-end-test.mp4"
 
 
+class Quiet(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *_):
+        pass
+
+
+class Site(http.server.ThreadingHTTPServer):
+    def handle_error(self, *_):
+        pass    # yt-dlp hangs up after a first look at the file
+
+
 def speak(folder):
     if sys.platform == "darwin":
         out = folder / "speech.aiff"
@@ -53,7 +63,7 @@ def main():
         subprocess.run([*ff, "-f", "lavfi", "-i", f"testsrc2=s=1280x720:r=30:d={length}", "-i", speech, "-af", "adelay=1000:all=1,apad",
                         "-t", str(length), "-c:v", "libx264", "-preset", "ultrafast", "-pix_fmt", "yuv420p", "-c:a", "aac",
                         tmp / "source.mp4"], check=True)
-        site = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(http.server.SimpleHTTPRequestHandler, directory=tmp))
+        site = Site(("127.0.0.1", 0), functools.partial(Quiet, directory=tmp))
         threading.Thread(target=site.serve_forever, daemon=True).start()
         try:
             tool("get", f"http://127.0.0.1:{site.server_port}/source.mp4", RAW.stem)
@@ -63,7 +73,7 @@ def main():
             heard = [x for x in ("sure", "italy", "signs", "cars", "everything", "paris", "whole", "time") if x in text.lower()]
             assert len(heard) >= 5, f"only heard {heard}"
             words = load_words(RAW.with_suffix(".words.json"))
-            assert 0.6 < words[0]["s"] < 2 and words[-1]["e"] < length, words
+            assert 0.4 < words[0]["s"] < 1.6 and length - 3 < words[-1]["e"] < length, words    # the voice starts at 1 s
             end = words[-1]["e"] + 0.4
             tool("clip", RAW, "0:00.8", end, tmp / "clip.mp4", "--hook", "He was sure it was Italy", "--tag", "STREAMER x GUEST",
                  "--watermark", "@YourChannel", "--zoom-at", "3", "--cta", "Would you have got it?", "--loudnorm")

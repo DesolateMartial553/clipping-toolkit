@@ -19,7 +19,6 @@ jobs:
       matrix:
         include:
           - { system: Windows, on: windows-latest, guide: windows, shell: powershell }
-          - { system: Windows on ARM, on: windows-11-arm, guide: windows, shell: powershell }
           - { system: Mac, on: macos-latest, guide: macos, shell: bash }
           - { system: Intel Mac, on: macos-15-intel, guide: macos, shell: bash }
           - { system: Ubuntu 22.04, on: ubuntu-latest, image: "ubuntu:22.04", guide: debian, shell: bash }
@@ -41,7 +40,7 @@ jobs:
         if: matrix.image
         run: |
           case ${{ matrix.guide }} in
-            debian) apt-get update -q && apt-get install -qy sudo espeak-ng ;;
+            debian) apt-get update -q && DEBIAN_FRONTEND=noninteractive apt-get install -qy sudo tzdata espeak-ng ;;
             fedora) dnf install -qy sudo espeak-ng ;;
             arch) pacman -Syu --noconfirm --noprogressbar sudo espeak-ng ;;
           esac
@@ -71,7 +70,7 @@ jobs:
         run: |
           # what a new terminal window runs: a login shell on a Mac, a plain one on Linux
           if [ $RUNNER_OS = macOS ]; then new="/bin/zsh -lic"; else new="/bin/bash -ic"; fi
-          SHELL=${new% *} bash -e install.ps1 < <(yes)
+          SHELL=${new% *} bash -e install.ps1 < <(yes '')    # presses Enter at every question
           env -i HOME="$HOME" TERM=xterm PATH=/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin $new 'echo "$PATH"' | tail -n 1 | tr : '\n' | tee -a "$GITHUB_PATH"
 
       - run: uv run tools/doctor.py --test

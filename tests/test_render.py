@@ -116,7 +116,8 @@ class Render(unittest.TestCase):
 
     def test_phone_video_and_layouts(self):
         phone = self.dir / "phone.mp4"
-        subprocess.run([*FF, "-display_rotation", "90", "-i", str(self.src), "-c", "copy", str(phone)], check=True)
+        if subprocess.run([*FF, "-display_rotation", "90", "-i", str(self.src), "-c", "copy", str(phone)], capture_output=True).returncode:
+            subprocess.run([*FF, "-i", str(self.src), "-c", "copy", "-metadata:s:v", "rotate=270", str(phone)], check=True)  # ffmpeg 4 and 5
         self.check(self.clip("fromphone.mp4", "--draft", "--no-captions", src=phone, end=1), 1)  # tall once turned: fills the frame
         top, bottom = pixels(self.dir / "fromphone.mp4", 0.9, (270, 100), (270, 850))
         self.assertGreater(abs(top[0] - bottom[0]), 100)  # the red and green halves are now above each other
@@ -129,8 +130,9 @@ class Render(unittest.TestCase):
     def test_watermark_images(self):
         """Transparent: only the logo shows. On solid black: the black disappears. The rest keeps its colours."""
         clear, black = self.dir / "clear.png", self.dir / "black.png"
-        subprocess.run([*FF, "-f", "lavfi", "-i", "color=white@0:s=400x200,format=rgba,drawbox=100:50:200:100:blue:fill:replace=1", "-frames:v", "1", str(clear)], check=True)
-        subprocess.run([*FF, "-f", "lavfi", "-i", "color=black:s=400x200,drawbox=100:50:200:100:blue:fill", "-frames:v", "1", "-pix_fmt", "rgb24", str(black)], check=True)
+        for path, kind, around, block in ((clear, "rgba", b"\xff\xff\xff\0", b"\0\0\xff\xff"), (black, "rgb24", b"\0\0\0", b"\0\0\xff")):
+            edge, middle = around * 400 * 50, (around * 100 + block * 200 + around * 100) * 100     # a 400x200 picture, blue in the middle
+            subprocess.run([*FF, "-f", "rawvideo", "-pix_fmt", kind, "-s", "400x200", "-i", "-", str(path)], input=edge + middle + edge, check=True)
         base = self.clip("nomark.mp4", "--draft", "--no-captions", "--no-zoom", end=1)
         # 400x200 shown 432 wide at x=54, y=100: the blue part covers x 162-378, y 154-262
         points = [(200, 200), (64, 110), (470, 120), (60, 480), (470, 480), (100, 900)]

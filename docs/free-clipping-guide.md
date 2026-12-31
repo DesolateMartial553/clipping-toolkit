@@ -86,6 +86,8 @@ You'll work in a **terminal**: a window where you type commands.
 
 Copy a command from here, paste it (Ctrl+V, on a Mac Cmd+V, in many Linux terminals Ctrl+Shift+V), press Enter, and wait until it's done before the next one.
 
+If it asks for your password, type it and press Enter. Nothing shows up while you type; that's normal. If it asks anything else, press Enter to accept what it suggests. On Windows, type `Y` first.
+
 ### Step 1: install four things
 
 **Git** fetches the toolkit, **ffmpeg** does the cutting and drawing, **uv** takes care of Python and everything else, and **OpenCode** is the AI assistant.
@@ -100,7 +102,7 @@ winget install -e --id astral-sh.uv
 winget install -e --id Anomaly.OpenCode
 ```
 
-If it asks you to agree to something, type `Y` and press Enter. If Windows doesn't know `winget`, install **App Installer** from the Microsoft Store and try again.
+If Windows doesn't know `winget`, install **App Installer** from the Microsoft Store and try again.
 
 **Mac**
 

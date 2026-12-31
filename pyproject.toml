@@ -14,5 +14,7 @@ dependencies = [
 
 [tool.uv]
 package = false
+# Fedora's own uv doesn't download Python unless a project says so.
+python-downloads = "automatic"
 # Without this, Intel Macs get a version of onnxruntime that was never built for them.
 required-environments = ["sys_platform == 'darwin' and platform_machine == 'x86_64'"]
