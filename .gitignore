@@ -1,14 +1,26 @@
-.venv/
-__pycache__/
+# your own footage, clips and notes stay on your computer
 raw/
 clips/
 edits/
+notes/
 *.mp4
 *.mkv
+*.mov
 *.webm
+*.ts
+*.m4a
 *.wav
 *.srt
 *.words.json
 *.segments.txt
-yt_api_key
+*.part
+
+# keys and settings of this computer
 .env
+yt_api_key
+.claude/settings.local.json
+
+# made by uv and Python
+.venv/
+uv.lock
+__pycache__/

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "permission": {
+    "bash": {
+      "*": "ask",
+      "uv run tools/*": "allow",
+      ".venv/bin/python tools/*": "allow",
+      "ls *": "allow",
+      "ffprobe *": "allow",
+      "git status *": "allow"
+    },
+    "edit": {
+      "*": "ask",
+      "notes/*": "allow"
+    },
+    "external_directory": "ask"
+  }
+}

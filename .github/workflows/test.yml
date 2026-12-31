@@ -1,0 +1,88 @@
+# Does the guide work on a fresh computer? For every change, GitHub runs the guide's own install commands
+# on each system, then the tests, then the whole route from the address of a video to a finished clip.
+name: test
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: ${{ matrix.system }}
+    runs-on: ${{ matrix.on }}
+    container: ${{ matrix.image }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { system: Windows, on: windows-latest, guide: windows, shell: powershell }
+          - { system: Windows on ARM, on: windows-11-arm, guide: windows, shell: powershell }
+          - { system: Mac, on: macos-latest, guide: macos, shell: bash }
+          - { system: Intel Mac, on: macos-15-intel, guide: macos, shell: bash }
+          - { system: Ubuntu 22.04, on: ubuntu-latest, image: "ubuntu:22.04", guide: debian, shell: bash }
+          - { system: Ubuntu 24.04, on: ubuntu-latest, image: "ubuntu:24.04", guide: debian, shell: bash }
+          - { system: Debian 12, on: ubuntu-latest, image: "debian:12", guide: debian, shell: bash }
+          - { system: Debian 13, on: ubuntu-latest, image: "debian:13", guide: debian, shell: bash }
+          - { system: Fedora, on: ubuntu-latest, image: "fedora:latest", guide: fedora, shell: bash }
+          - { system: Arch, on: ubuntu-latest, image: "archlinux:latest", guide: arch, shell: bash }
+    defaults:
+      run:
+        shell: ${{ matrix.shell }}
+    env:
+      UV_PYTHON_PREFERENCE: only-managed    # like a computer without Python
+    steps:
+      - uses: actions/checkout@v7
+
+      # What a normal computer already has, plus a voice for the last test.
+      - name: Prepare Linux
+        if: matrix.image
+        run: |
+          case ${{ matrix.guide }} in
+            debian) apt-get update -q && apt-get install -qy sudo espeak-ng ;;
+            fedora) dnf install -qy sudo espeak-ng ;;
+            arch) pacman -Syu --noconfirm --noprogressbar sudo espeak-ng ;;
+          esac
+          cp -rn /etc/skel/. "$HOME"
+      - name: Prepare Mac (Homebrew's own "Next steps")
+        if: runner.os == 'macOS'
+        run: echo "eval \"\$($(command -v brew) shellenv)\"" >> ~/.zprofile
+      - name: Prepare Windows (agree to winget's terms)
+        if: runner.os == 'Windows'
+        run: winget list --accept-source-agreements | Out-Null
+
+      - name: Take the install commands out of the guide
+        shell: bash
+        run: |
+          tr -d '\r' < docs/free-clipping-guide.md | sed -n '/<!-- test: ${{ matrix.guide }} -->/,/^```$/p' | sed '1,2d;$d' > install.ps1
+          cat install.ps1
+          test -s install.ps1
+      - name: Install (Windows)
+        if: runner.os == 'Windows'
+        run: |
+          ./install.ps1
+          foreach ($whose in 'Machine', 'User') {
+            [Environment]::GetEnvironmentVariable('Path', $whose) -split ';' | Where-Object { $_ } | Add-Content $env:GITHUB_PATH
+          }
+      - name: Install (Mac, Linux)
+        if: runner.os != 'Windows'
+        run: |
+          # what a new terminal window runs: a login shell on a Mac, a plain one on Linux
+          if [ $RUNNER_OS = macOS ]; then new="/bin/zsh -lic"; else new="/bin/bash -ic"; fi
+          SHELL=${new% *} bash -e install.ps1 < <(yes)
+          env -i HOME="$HOME" TERM=xterm PATH=/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin $new 'echo "$PATH"' | tail -n 1 | tr : '\n' | tee -a "$GITHUB_PATH"
+
+      - run: uv run tools/doctor.py --test
+      - run: uv run python -m unittest discover -v tests
+        if: ${{ !cancelled() }}
+      - run: uv run tests/end_to_end.py pictures
+        if: ${{ !cancelled() }}
+      - run: uv run tests/assistant.py
+        if: ${{ !cancelled() }}
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: pictures ${{ matrix.system }}
+          path: pictures

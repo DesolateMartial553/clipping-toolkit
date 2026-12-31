@@ -1,36 +1,41 @@
 #!/usr/bin/env python3
-"""chatwatch.py - watch live Twitch/Kick chat and log hype spikes (key moments).
+"""Watch a live stream's chat and write down the moments when it goes wild, so you know where the
+clips are without watching the whole stream.
 
-Usage:
-  python3 tools/chatwatch.py twitch:somestreamer youtube:@SomeStreamer [--ratio 5] [--out notes/moments]
+  uv run tools/chatwatch.py twitch:somestreamer
+  uv run tools/chatwatch.py twitch:somestreamer youtube:@SomeStreamer --ratio 4 --hours 4 --uptime 1:32:00
 
-Stdlib only, so it also runs on GitHub Actions. Twitch chat is read anonymously
-over IRC; Kick chat over its public Pusher websocket (currently broken: key
-rejected); YouTube chat via the official Data API v3 (free API key, see
-run_youtube) plus yt-dlp to find the current live video.
+Leave it running while the stream is live; Ctrl+C stops it. --uptime is how long the stream has been
+going when you start this (Twitch shows it under the player). With it, every moment also gets its time
+in the recording.
 
-How a "moment" is detected, per channel:
-  - messages are counted per second
-  - baseline = median msgs/sec over the last 5 minutes (so a busy chat and a
-    quiet chat are each judged against themselves)
-  - hype score per second = msgs + weighted hype tokens (KEKW, LUL, W, "clip"...)
-  - a spike opens when the 10s rolling score is >= RATIO x baseline and above a
-    floor; it closes when it falls back; the peak second is logged
-  - chat reacts ~5-15s after the event, so each moment gets clip_from = peak - 25s
+  Twitch   works as it is, no login
+  YouTube  needs a free API key (see YOUTUBE below)
+  Kick     doesn't work at the moment: Kick refuses the connection
 
-Output per channel and day:
-  <out>/<platform>-<channel>-<YYYY-MM-DD>.md     human-readable moments list
-  <out>/<platform>-<channel>-<YYYY-MM-DD>.jsonl  per-second counts (for re-analysis)
-Times are UTC wall clock. Map to VOD time later with the VOD's start timestamp.
+How a moment is found, for each channel:
+  - every second gets a score: messages, plus extra for hype words (KEKW, LUL, W, "clip it"...)
+  - the usual level is the median score of the last 5 minutes, so a busy chat and a quiet one are each
+    compared with themselves
+  - when the last 10 seconds average --ratio times the usual level, that's a spike. Its peak is logged
+  - chat reacts 5 to 15 s late, so clip_from is 25 s before the peak
+On two busy streams --ratio 2.5 (the default) found 10 to 14 moments an hour, 4 found 4 to 6, 5 found 3 to 4.
+
+Writes to notes/moments/ (change it with --out), one pair of files per channel and day, in UTC:
+  <platform>-<channel>-<date>.md      the list of moments
+  <platform>-<channel>-<date>.jsonl   messages (n) and hype (w) of every second, for a closer look
 """
 import argparse, base64, collections, json, os, re, signal, socket, ssl, statistics
-import struct, sys, threading, time, urllib.error, urllib.parse, urllib.request
+import importlib.util, shutil, struct, subprocess, sys, threading, time
+import urllib.error, urllib.parse, urllib.request
 from datetime import datetime, timezone
+
+from common import clock, die, time_arg
 
 HYPE = {  # token -> weight (case-insensitive whole-word match)
     "kekw": 2, "lul": 2, "lmao": 2, "lmfao": 2, "omegalul": 3, "icant": 2, "lol": 1,
     "w": 1.5, "l": 1.5, "ww": 2, "www": 2, "ll": 2, "lll": 2, "clip": 4, "clipit": 4,
-    "clip it": 4, "pog": 2, "pogchamp": 2, "poggers": 2, "pogu": 2, "monkas": 2,
+    "pog": 2, "pogchamp": 2, "poggers": 2, "pogu": 2, "monkas": 2,
     "omg": 2, "wtf": 2, "nah": 1.5, "bro": 1, "😂": 2, "💀": 2, "😭": 2, "🔥": 1.5,
     "aware": 1.5, "kappa": 1, "residentsleeper": -1, "?": 1, "????": 2, "holy": 2,
 }
@@ -58,11 +63,12 @@ def hype_weight(text):
 class Detector:
     """Per-channel spike detector + writer."""
 
-    def __init__(self, platform, channel, outdir):
+    def __init__(self, platform, channel, outdir, ratio=RATIO, went_live=None):
         self.platform, self.channel, self.outdir = platform, channel, outdir
+        self.ratio, self.went_live = ratio, went_live  # went_live: when the stream started, if known
         self.lock = threading.Lock()
         self.cur_sec, self.cur_n, self.cur_w, self.cur_msgs = int(time.time()), 0, 0.0, []
-        self.hist = collections.deque(maxlen=300)   # per-second msg counts (5 min)
+        self.hist = collections.deque(maxlen=300)   # per-second scores (5 min)
         self.roll = collections.deque(maxlen=WINDOW)  # (sec, score, msgs)
         self.in_spike, self.peak, self.spike_msgs, self.spike_start = False, None, [], None
         self.n_moments = 0
@@ -87,6 +93,13 @@ class Detector:
         with self.lock:
             self._roll_to(int(time.time() if upto is None else upto))
 
+    def finish(self):
+        """Call when stopping: a spike that is still going counts too."""
+        with self.lock:
+            if self.hist or self.cur_n:
+                self._close_second(self.cur_sec, self.cur_n, self.cur_w, self.cur_msgs)
+                self._end_spike(self.cur_sec)
+
     def _roll_to(self, now):
         while self.cur_sec < now:
             self._close_second(self.cur_sec, self.cur_n, self.cur_w, self.cur_msgs)
@@ -95,25 +108,28 @@ class Detector:
 
     def _close_second(self, sec, n, w, msgs):
         md, jl = self._paths(sec)
-        with open(jl, "a") as f:
+        with open(jl, "a", encoding="utf-8") as f:
             f.write(json.dumps({"t": sec, "n": n, "w": round(w, 1)}) + "\n")
-        self.hist.append(n)
+        self.hist.append(n + w)
         self.roll.append((sec, n + w, msgs))
         if len(self.hist) < 60:  # need a minute of chat before judging
             return
         base = max(statistics.median(self.hist), 0.5)
         score = sum(s for _, s, _ in self.roll) / len(self.roll)
-        hot = score >= RATIO * base and score >= FLOOR
+        hot = score >= self.ratio * base and score >= FLOOR
         if hot:
             if not self.in_spike:
                 self.in_spike, self.spike_start, self.peak, self.spike_msgs = True, sec, None, []
             if self.peak is None or score > self.peak[1]:
                 self.peak = (sec, score, base)
             self.spike_msgs.extend(msgs[:8])
-        elif self.in_spike and score < 1.5 * base:
-            self.in_spike = False
-            if sec - self.spike_start >= 3:
-                self._write_moment(md, sec)
+        elif self.in_spike and score < min(1.5, self.ratio) * base:
+            self._end_spike(sec)
+
+    def _end_spike(self, sec):
+        if self.in_spike and sec - self.spike_start >= 3:
+            self._write_moment(self._paths(sec)[0], sec)
+        self.in_spike = False
 
     def _write_moment(self, md, end):
         psec, pscore, base = self.peak
@@ -123,21 +139,22 @@ class Detector:
             tok for m in self.spike_msgs for tok in WORD_RE.findall(m.split(": ", 1)[-1].lower())
             if tok in HYPE)
         new = not os.path.exists(md)
-        with open(md, "a") as f:
+        in_vod = lambda s: f" = {clock(s - self.went_live)} into the stream" if self.went_live else ""
+        with open(md, "a", encoding="utf-8") as f:
             if new:
-                f.write(f"# {self.platform}:{self.channel} moments ({ts(psec)[:0]}UTC times)\n\n"
-                        "Map to VOD time: vod_time = utc - vod_start_utc. clip_from = peak - "
-                        f"{LEAD}s (chat lag).\n\n")
+                f.write(f"# {self.platform}:{self.channel} moments (UTC times)\n\n"
+                        "Time in the recording = time below - time the stream started (UTC). "
+                        f"clip_from is {LEAD} s before the peak, because chat reacts late.\n\n")
             f.write(f"## #{self.n_moments} peak {ts(psec)} UTC  (x{pscore / base:.1f} baseline, "
                     f"score {pscore:.1f}/s, spike {ts(self.spike_start)}-{ts(end)})\n")
-            f.write(f"- clip_from: {ts(psec - LEAD)} UTC\n")
+            f.write(f"- clip_from: {ts(psec - LEAD)} UTC{in_vod(psec - LEAD)}\n")
             if toks:
                 f.write("- top tokens: " + ", ".join(f"{k} x{v}" for k, v in toks.most_common(6)) + "\n")
             for m in self.spike_msgs[:10]:
                 f.write(f"  - {m}\n")
             f.write("\n")
-        log(f"[{self.platform}:{self.channel}] MOMENT #{self.n_moments} peak {ts(psec)} "
-            f"x{pscore / base:.1f} ({', '.join(k for k, _ in toks.most_common(3))})")
+        log(f"[{self.platform}:{self.channel}] MOMENT #{self.n_moments} clip from {ts(psec - LEAD)} UTC"
+            f"{in_vod(psec - LEAD)}, x{pscore / base:.1f} ({', '.join(k for k, _ in toks.most_common(3))})")
 
 
 # ---------------- Twitch (anonymous IRC) ----------------
@@ -176,11 +193,14 @@ def run_twitch(channel, det, stop):
                 det.tick()
         except Exception as e:
             log(f"[twitch:{channel}] reconnecting after error: {e}")
-            time.sleep(5)
+            stop.wait(5)
 
 
 # ---------------- Kick (public Pusher websocket, stdlib client) ----------------
-KICK_WS = ("ws-us2.pusher.com", "/app/32cbd69e4b950bf97679?protocol=7&client=js&version=8.4.0-rc2&flash=false")
+# Kick's chat runs on Pusher with a public key. The one below is no longer accepted. If you have a
+# working one, set KICK_PUSHER_KEY (and KICK_PUSHER_CLUSTER, if it isn't us2).
+KICK_WS = (f"ws-{os.environ.get('KICK_PUSHER_CLUSTER', 'us2')}.pusher.com",
+           f"/app/{os.environ.get('KICK_PUSHER_KEY', '32cbd69e4b950bf97679')}?protocol=7&client=js&version=8.4.0-rc2&flash=false")
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
 
 
@@ -287,16 +307,24 @@ def run_kick(slug, det, stop):
                 if op != 1:
                     continue
                 ev = json.loads(payload)
+                if ev.get("event") == "pusher:error":
+                    err = ev.get("data") or {}
+                    err = json.loads(err) if isinstance(err, str) else err
+                    if 4000 <= (err.get("code") or 0) < 4100:  # "do not reconnect"
+                        log(f"[kick:{slug}] Kick refused the connection ({err.get('message')}). Not watching this one")
+                        return
                 if ev.get("event") == "App\\Events\\ChatMessageEvent":
                     d = json.loads(ev["data"])
                     det.add(d.get("sender", {}).get("username", "?"), d.get("content", ""))
         except Exception as e:
             log(f"[kick:{slug}] reconnecting after error: {e}")
-            time.sleep(10)
+            stop.wait(10)
 
 
-# ---------------- YouTube (official Data API v3, needs a free API key) ----------------
-# Key: env YT_API_KEY or the file ~/.config/chatwatch/yt_api_key (never printed or logged).
+# ---------------- YOUTUBE (official Data API v3, needs a free API key) ----------------
+# Get one: console.cloud.google.com > new project > enable "YouTube Data API v3" > Credentials >
+# Create credentials > API key. Put it in the file ~/.config/chatwatch/yt_api_key or in the variable
+# YT_API_KEY. It is never printed or logged.
 # Quota: 10,000 units/day free. videos.list = 1 unit; liveChatMessages.list is assumed to
 # cost ~5 units, so the default 45s poll (~1,900 polls/day) stays inside the free allowance.
 # Each poll returns every message since the last one with its own timestamp, so spikes are
@@ -308,10 +336,11 @@ def yt_key():
     k = os.environ.get("YT_API_KEY")
     p = os.path.expanduser("~/.config/chatwatch/yt_api_key")
     if not k and os.path.exists(p):
-        k = open(p).read().strip()
-    if not k:
-        sys.exit("No YouTube API key: put it in ~/.config/chatwatch/yt_api_key or env YT_API_KEY")
-    return k
+        with open(p, encoding="utf-8") as f:
+            k = f.read().strip()
+    return k or die(f"YouTube chat needs a free API key, in the file {p} or in the variable YT_API_KEY.\n"
+                    "  How to get one: console.cloud.google.com, new project, enable \"YouTube Data API v3\",\n"
+                    "  then Credentials > Create credentials > API key. Twitch needs no key")
 
 
 def yt_get(path, **params):
@@ -325,8 +354,8 @@ def yt_live_video(handle):
     """@handle or video id -> current live video id (via yt-dlp, no API quota)."""
     if re.fullmatch(r"[\w-]{11}", handle):
         return handle
-    import subprocess
-    out = subprocess.run(["yt-dlp", "--print", "id", "--no-warnings", "--skip-download",
+    ytdlp = [sys.executable, "-m", "yt_dlp"] if importlib.util.find_spec("yt_dlp") else [shutil.which("yt-dlp") or "yt-dlp"]
+    out = subprocess.run([*ytdlp, "--print", "id", "--no-warnings", "--skip-download",
                           f"https://www.youtube.com/{handle}/live"], capture_output=True, text=True, timeout=90)
     vid = out.stdout.strip().splitlines()[-1] if out.stdout.strip() else ""
     if not re.fullmatch(r"[\w-]{11}", vid):
@@ -375,38 +404,51 @@ def run_youtube(handle, det, stop, interval=45):
 
 
 def main():
-    global RATIO
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("channels", nargs="+", help="platform:channel, e.g. twitch:somestreamer kick:otherstreamer")
-    ap.add_argument("--out", default=os.path.join(os.path.dirname(__file__), "..", "notes", "moments"))
-    ap.add_argument("--hours", type=float, default=0, help="stop after N hours (0 = run until Ctrl+C)")
-    ap.add_argument("--ratio", type=float, default=RATIO, help=f"spike = N x baseline (default {RATIO})")
-    ap.add_argument("--yt-interval", type=float, default=45, help="YouTube poll seconds (quota, default 45)")
+    ap.add_argument("channels", nargs="+", metavar="PLATFORM:CHANNEL", help="twitch:name or youtube:@handle, one or more")
+    ap.add_argument("--uptime", metavar="TIME", type=time_arg, help="how long the stream has been live right now, e.g. 1:32:00")
+    ap.add_argument("--ratio", type=float, default=RATIO, help=f"how many times the usual level counts as a moment (default {RATIO})")
+    ap.add_argument("--hours", type=float, default=0, help="stop after this many hours (default: until Ctrl+C)")
+    ap.add_argument("--out", default=os.path.join(os.path.dirname(__file__), "..", "notes", "moments"), help="folder for the lists")
+    ap.add_argument("--yt-interval", type=float, default=45, help="seconds between YouTube checks (default 45, to stay inside the free quota)")
     a = ap.parse_args()
-    RATIO = a.ratio
-    stop = threading.Event()
-    signal.signal(signal.SIGTERM, lambda *_: stop.set())
-    threads = []
+    if a.ratio <= 1:
+        ap.error("--ratio must be more than 1")
+    run = {"twitch": run_twitch, "kick": run_kick, "youtube": run_youtube}
+    jobs = []
     for spec in a.channels:
         plat, _, ch = spec.partition(":")
         plat = plat.lower()
         ch = ch.strip() if plat == "youtube" else ch.strip().lower()  # YouTube video ids are case-sensitive
-        if plat not in ("twitch", "kick", "youtube") or not ch:
-            sys.exit(f"bad channel spec {spec!r}; use twitch:name, kick:name or youtube:@handle")
-        det = Detector(plat, re.sub(r"[^\w-]", "", ch).lower(), os.path.abspath(a.out))
-        fn = {"twitch": run_twitch, "kick": run_kick, "youtube": run_youtube}[plat]
+        if plat not in run or not re.fullmatch(r"@?[\w.-]+", ch):
+            die(f"can't read the channel {spec!r}. Write twitch:name or youtube:@handle")
+        jobs.append((plat, ch))
+    if any(plat == "youtube" for plat, _ in jobs):
+        yt_key()  # stop here if it's missing, not later in a background thread
+
+    stop = threading.Event()
+    signal.signal(signal.SIGTERM, lambda *_: stop.set())
+    went_live = time.time() - a.uptime if a.uptime is not None else None
+    detectors, threads = [], []
+    for plat, ch in jobs:
+        det = Detector(plat, re.sub(r"[^\w-]", "", ch).lower(), os.path.abspath(a.out), a.ratio, went_live)
         args = (ch, det, stop, a.yt_interval) if plat == "youtube" else (ch, det, stop)
-        t = threading.Thread(target=fn, args=args, daemon=True)
-        t.start()
-        threads.append(t)
-    end = time.time() + a.hours * 3600 if a.hours else None
+        threads.append(threading.Thread(target=run[plat], args=args, daemon=True))
+        detectors.append(det)
+        threads[-1].start()
+    end = time.time() + a.hours * 3600 if a.hours else float("inf")
     try:
-        while not stop.is_set() and (end is None or time.time() < end):
-            time.sleep(1)
+        while not stop.is_set() and time.time() < end and any(t.is_alive() for t in threads):
+            stop.wait(1)
     except KeyboardInterrupt:
         pass
-    stop.set()
     log("stopping")
+    stop.set()
+    for t in threads:
+        t.join(timeout=6)  # their sockets give up after 5 s
+    for det in detectors:
+        det.finish()
+    log(f"{sum(d.n_moments for d in detectors)} moments, in {os.path.abspath(a.out)}")
 
 
 if __name__ == "__main__":

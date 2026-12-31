@@ -1,370 +1,433 @@
 # The Free Clipping Guide
 
-Start clipping short videos (YouTube Shorts, TikTok, Instagram Reels) with **£0 / $0 in tools**. This guide covers what clipping is, which free tools and platforms to use, and two ways to work:
+How to start clipping videos for YouTube Shorts, TikTok and Instagram Reels without paying for anything. It starts from zero: no editing experience, no paid apps, no followers.
 
-- **Path A: OpenCode + the `/clipper` toolkit.** An AI assistant in your terminal drives the toolkit for you (transcribe, find the moment, cut, caption, package). Best results, least manual work.
-- **Path B: free apps only.** No terminal, no AI assistant. Slower, works on a phone or any laptop.
+There are two routes, and you can switch or mix them whenever you like:
 
-You can mix them: use Path B for editing and Path A's checklists for choosing moments.
+- **Route A: the toolkit with a free AI assistant.** For a Windows, Mac or Linux computer. You say what you want, the assistant finds moments and builds the clips.
+- **Route B: free apps only.** For a phone, a Chromebook, or if you don't want to touch a terminal.
 
-> **Read [section 1](#1-be-realistic-first) before anything else.** Most clips get almost no views. That is normal and fixable, but it should shape your plans.
+The facts here were checked on 31 December 2026, and [section 13](#13-where-the-facts-come-from) lists the sources. Rules, prices and free plans change, so check the page itself before you rely on a number.
 
 **Contents**
-1. [Be realistic first](#1-be-realistic-first)
+
+1. [Read this first](#1-read-this-first)
 2. [How clipping makes money](#2-how-clipping-makes-money)
-3. [The free toolbox](#3-the-free-toolbox)
-4. [Where to post, and where the jobs are](#4-where-to-post-and-where-the-jobs-are)
-5. [Path A: OpenCode + /clipper](#5-path-a-opencode--clipper)
-6. [Path B: free apps only](#6-path-b-free-apps-only)
-7. [Getting source footage legally](#7-getting-source-footage-legally)
-8. [Choosing moments that work](#8-choosing-moments-that-work)
-9. [Posting and growing](#9-posting-and-growing)
-10. [Risks and scams](#10-risks-and-scams)
-11. [Your first week](#11-your-first-week)
+3. [Add something of your own, or few people will see it](#3-add-something-of-your-own-or-few-people-will-see-it)
+4. [Route A: the toolkit with a free AI assistant](#4-route-a-the-toolkit-with-a-free-ai-assistant)
+5. [Route B: free apps only](#5-route-b-free-apps-only)
+6. [Set up your accounts](#6-set-up-your-accounts)
+7. [Find a campaign](#7-find-a-campaign)
+8. [Use footage you're allowed to use](#8-use-footage-youre-allowed-to-use)
+9. [Choose moments people watch](#9-choose-moments-people-watch)
+10. [Post, then learn from the numbers](#10-post-then-learn-from-the-numbers)
+11. [Stay out of trouble](#11-stay-out-of-trouble)
+12. [Your first week](#12-your-first-week)
+13. [Where the facts come from](#13-where-the-facts-come-from)
 
 ---
 
-## 1. Be realistic first
+## 1. Read this first
 
-From a real clipping channel's own numbers: out of 17 Shorts, **three got about 90% of all the views**. The other 14 sat between 2 and 25 views. What the three winners had in common: tension, an admission, or a wrong guess with a payoff. The losers were explainers, long stories and clips whose hook was just a label.
+**Clipping** is cutting the best 15 to 60 seconds out of a long video or stream and posting it as a vertical video. Creators and brands pay people to do it because it brings them viewers.
 
-What that means for you:
+**Most clips get very few views.** On one small channel, 3 of the first 17 Shorts got about 90% of all the views, and most of the others stayed under 25. That is normal. Treat your first 20 clips as practice.
 
-- Expect your first 10 to 20 clips to get little. Judge the **method**, not one clip.
-- Volume without quality hurts. Two good clips a day beat ten rushed ones.
-- One clip can get 60x its near-identical siblings. A lot of this is the feed's test-audience lottery. Don't over-tune the edit because of one hit or one miss.
-- Nobody can promise you earnings. Treat the first month as learning and building an account. Never pay anyone to "unlock" clipping income (see [section 10](#10-risks-and-scams)).
+**The money is small at first.** At $1 per 1,000 views, a clip with 1,000 views earns $1. It adds up only when one clip takes off, or when you post good clips steadily for months.
+
+**Your age matters.** The platforms want you to be at least 13. Most paid campaigns want 18: Content Rewards, one of the biggest places to find them, makes no exception even with a parent's permission. Klippify takes people from 13 if a parent or guardian agrees. If you're too young to be paid, you can still learn all of this and build up an account.
+
+**It never costs money to start.** If anyone asks you to pay to join, to "unlock" payouts or to get verified, it's a scam.
 
 ## 2. How clipping makes money
 
-There are three routes. Start with the first, because it needs no existing audience.
-
-| Route | How it works | Bar to start |
+| Way | What you need | What it pays |
 | --- | --- | --- |
-| **Clipping campaigns** | A creator or brand posts a campaign: "clip this content, we pay $X per 1,000 views". You post clips on your own account and submit the links. | Usually none, but each campaign has strict rules and many have a minimum views per post before they pay. |
-| **Platform monetisation** | YouTube Partner Program, TikTok creator programmes, etc. pay a share of ad revenue once you hit their thresholds. | A real audience. YouTube counts *Engaged Views* and has thresholds that change, so read the current "YouTube Partner Program eligibility" page rather than trusting a blog. |
-| **Direct deals** | A streamer or creator hires you to clip their content. | A portfolio of clips that performed. Route 1 builds it. |
+| **Campaigns.** A creator or brand offers money per 1,000 views. You post clips on your own accounts and send in the links. | An account on YouTube, TikTok or Instagram. Often no followers. Usually 18+. | The ones checked for this guide mostly paid $0.50 to $3 per 1,000 views, after a minimum number of views. |
+| **The platforms themselves.** A share of the ad money. | A big audience and original videos (see below). | Changes every month. |
+| **Working for one creator.** | Good clips to show them. | Whatever you agree. |
 
-## 3. The free toolbox
+**Start with campaigns.** The platforms' own programmes are out of reach for a new account:
 
-Everything below is free to start. A few have paid upgrades; you don't need them.
+| Platform | What it asks for |
+| --- | --- |
+| **YouTube**, for tips and memberships | 500 subscribers, 3 public uploads in 90 days, and either 3,000 watch hours in a year or 3 million Shorts views in 90 days |
+| **YouTube**, for ad money | 1,000 subscribers, and either 4,000 watch hours in a year or 10 million Shorts views in 90 days. **From 1 February 2027 that becomes 8,000 hours or 20 million Shorts views.** |
+| **TikTok** Creator Rewards | 18+, 10,000 followers, 100,000 views in 30 days, and videos of at least a minute that are your own work. Clips of other people don't fit. |
 
-| Job | Best free tool | Notes |
-| --- | --- | --- |
-| **Download source video** | [`yt-dlp`](https://github.com/yt-dlp/yt-dlp) | Command line. Only download what you're allowed to clip ([section 7](#7-getting-source-footage-legally)). |
-| **Convert, trim, compress** | [`ffmpeg`](https://ffmpeg.org) | The engine behind almost every tool here. [HandBrake](https://handbrake.fr) is a point-and-click alternative for compressing. |
-| **Speech to text (captions, searching a transcript)** | [`faster-whisper`](https://github.com/SYSTRAN/faster-whisper) via this toolkit; or [Buzz](https://github.com/chidiwilliams/buzz) (desktop app, runs Whisper locally) | Runs on your own computer, free, no upload. |
-| **Build the finished 9:16 clip automatically** | This toolkit's `clip.py` | Captions, hook, zooms, watermark, end card. See Path A. |
-| **Manual video editor (desktop)** | [CapCut desktop](https://www.capcut.com) (easiest), [DaVinci Resolve](https://www.blackmagicdesign.com/products/davinciresolve) (powerful, needs a decent PC), [Kdenlive](https://kdenlive.org) or [Shotcut](https://shotcut.org) (open source, lighter) | CapCut's free tier is the quickest to learn, but some effects, templates and exports sit behind a paywall and that line moves. Check before relying on a feature. |
-| **Manual video editor (phone)** | [CapCut](https://www.capcut.com) or [VN](https://www.vlognow.me) | VN has no watermark on its free exports. InShot's free tier adds a watermark. |
-| **Find moments with AI** | Free tiers of OpusClip or Vizard | Free tiers are limited (minutes per month, watermarks, caps on export). Good for finding candidate moments in long videos; check the clip yourself. |
-| **Finding moments from live chat** | `chatwatch.py` in this toolkit | Logs chat hype spikes during a live stream. |
-| **Covers and thumbnails** | [Canva](https://canva.com) free, [Photopea](https://photopea.com) (free, in the browser, Photoshop-like) | |
-| **Scheduling posts** | YouTube Studio, TikTok's web uploader and Meta Business Suite all schedule posts for free | |
-| **Tracking** | A Google Sheet or a plain `progress.md` | Log every clip: date, platform, hook, link, views after 48 hours. |
-| **AI assistant (Path A)** | [OpenCode](https://opencode.ai) with its free models | No credit card. Free model names change, so pick one marked `free` in the model list. |
+## 3. Add something of your own, or few people will see it
 
-## 4. Where to post, and where the jobs are
+This is the biggest change of 2026, and most clipping advice online is older than it.
 
-### Platforms to post on
-Post the **same 1080x1920 clip** on all three. It costs almost nothing extra.
+- **YouTube**, since 1 October 2026, shows Shorts to fewer people if they reuse someone else's video "without adding anything of your own". It counts "your own original commentary, unique edits, or storytelling". It doesn't count "minor technical edits or template-based changes".
+- **Instagram**, since 30 April 2026, stops recommending your account if too many of your posts from the last 30 days are unoriginal. Captions, borders, watermarks, speed changes and crediting the creator don't count as original. A voice-over, a storyline, or text that adds information does.
 
-| Platform | Why | Watch out for |
-| --- | --- | --- |
-| **YouTube Shorts** | Clearest monetisation path; Shorts keep getting shown for a long time; most clipping campaigns that pay for YouTube views use it. | Reused-content rules ([section 10](#10-risks-and-scams)). A daily upload limit per channel. |
-| **TikTok** | Biggest short-form audience, quick feedback. | New posts often show "content under review" for a while. Recheck they went public. |
-| **Instagram Reels** | Big reach, good for campaigns that accept it. | instagram.com can show an ads-consent screen; Meta Business Suite's Reels composer works around that. |
+So a clip with only captions and zooms is now the weakest kind. **Add at least one of these to every clip:**
 
-Use a **separate account** for clipping (not your personal one) with a generic name ("best clips", "funny moments", "highlights") so you can clip many creators.
+1. **Your voice.** Five to ten seconds is enough: what's about to happen, why it matters, or why you disagree. Your phone's voice recorder will do.
+2. **A fact the viewer doesn't have.** "He says 2019. It was 2021."
+3. **A side.** Put your opinion on the screen and invite people to argue with it.
+4. **A comparison.** What someone said in January next to what they say now.
+5. **Your reaction**, on camera.
 
-### Clipping marketplaces (where campaigns are listed)
-Figures below are from vendor and competitor sites (mid-November 2026), not from each platform's own terms. **Read every campaign's rules yourself before cutting anything.**
+Some campaigns forbid added sound or changes to the footage. Then follow the campaign, and expect less reach from the apps. On Instagram, **Settings > Account Status** shows whether your account is still being recommended.
 
-| Platform | Typical rate per 1,000 views | Things to know |
-| --- | --- | --- |
-| **Whop "Content Rewards"** | around $1 is common ($0.10 to $3 range) | The biggest list of campaigns, including many that pay for YouTube. Each campaign sets its own minimum payout and rules. Whop takes a fee on payouts. |
-| **Vyro** | about $1 to $2.50 | Often needs around 5,000 views *per post* to pay, which is a high bar for a new account. Payouts after the campaign ends. |
-| **Clipping.io** | about $1 to $3 | Per-campaign limits. Check the live boards. |
-| **Klippify** | advertised around $1, live campaigns varied | TikTok and Instagram only (no YouTube). KYC and a minimum withdrawal apply. |
-| **Promote.fun** | about $0.20 to $2.25 | Rates vary a lot. |
+---
 
-**Golden rule: never pay to join.** If a "campaign" or "course" asks for money up front, skip it.
+## 4. Route A: the toolkit with a free AI assistant
 
-How to pick a campaign (in order): rate per 1,000 views, **times the views your account actually gets** (not what you hope for); minimum payout; budget left; how many other clippers there are; how strict the rules are; how good the source footage is; copyright risk; effort per clip. Drop any campaign where earnings per hour of work are poor.
+**What you need:** a computer with Windows 10 or 11, macOS or Linux, about 10 GB of free space, and internet. No graphics card. On a cheap two-core laptop, an hour of video takes about 17 minutes to turn into text, and a 25-second clip takes about 45 seconds to build.
 
-Typical hard rules where **failing one means $0**: a required audience split (e.g. 40% of viewers from US, Canada and the UK), a minimum likes-plus-comments ratio, no AI video or AI voice, a supplied watermark you must show for the whole clip, an approved closing line in the caption, a minimum view count, and "only this one episode".
+You'll work in a **terminal**: a window where you type commands.
 
-## 5. Path A: OpenCode + /clipper
+- **Windows:** press the Windows key, type `PowerShell`, press Enter.
+- **Mac:** press Cmd+Space, type `Terminal`, press Enter.
+- **Linux:** open the app called Terminal or Console.
 
-OpenCode is a free, open-source AI assistant that lives in your terminal. The `/clipper` command loads a full clip-channel operating manual into it (selection rules, quality checklist, posting routine, analytics). You then say things like *"transcribe raw/ep1.mp4 and find me three clips with an argument in them"* and it runs the tools.
+Copy a command from here, paste it (Ctrl+V, on a Mac Cmd+V, in many Linux terminals Ctrl+Shift+V), press Enter, and wait until it's done before the next one.
 
-You need a computer (Windows 10/11, macOS or Linux) with about 5 GB of free disk. A GPU is not needed.
+### Step 1: install four things
 
-### 5.1 Open a terminal
-- **Windows:** press the Windows key, type `PowerShell`, press Enter. (Windows Terminal also works.)
-- **macOS:** open **Terminal** from Applications > Utilities.
-- **Linux:** open your terminal app.
+**Git** fetches the toolkit, **ffmpeg** does the cutting and drawing, **uv** takes care of Python and everything else, and **OpenCode** is the AI assistant.
 
-Every command below is typed or pasted into this window and run with Enter.
+**Windows**
 
-### 5.2 Install the basics: Git, Python, ffmpeg, yt-dlp, Node.js
-
-**Windows (PowerShell):**
+<!-- test: windows -->
 ```powershell
 winget install -e --id Git.Git
-winget install -e --id Python.Python.3.12
 winget install -e --id Gyan.FFmpeg
-winget install -e --id yt-dlp.yt-dlp
-winget install -e --id OpenJS.NodeJS.LTS
+winget install -e --id astral-sh.uv
+winget install -e --id Anomaly.OpenCode
 ```
-**Close PowerShell and open a new one** (so it sees the new programs), then check:
-```powershell
-git --version
-python --version
-ffmpeg -version
-yt-dlp --version
-node --version
-```
-Each should print a version. If `python` opens the Microsoft Store instead, install Python from <https://python.org/downloads> and tick **"Add python.exe to PATH"** in the installer.
 
-**macOS** (needs [Homebrew](https://brew.sh)):
+If it asks you to agree to something, type `Y` and press Enter. If Windows doesn't know `winget`, install **App Installer** from the Microsoft Store and try again.
+
+**Mac**
+
+You need [Homebrew](https://brew.sh) first: copy the one command from its front page. When it finishes it shows a few "Next steps" commands; run those too. Then:
+
+<!-- test: macos -->
 ```bash
-brew install git python ffmpeg yt-dlp node
+brew install git ffmpeg-full uv
+curl -fsSL https://opencode.ai/v2/install | bash
 ```
 
-**Debian / Ubuntu / Mint:**
+It has to be `ffmpeg-full`. The normal `ffmpeg` from Homebrew can't draw captions.
+
+**Ubuntu, Debian or Linux Mint**
+
+<!-- test: debian -->
 ```bash
-sudo apt update && sudo apt install -y git python3 python3-venv ffmpeg nodejs npm
-pip install --user yt-dlp
+sudo apt update && sudo apt install -y git curl ffmpeg fonts-dejavu-core
+curl -LsSf https://astral.sh/uv/install.sh | sh
+curl -fsSL https://opencode.ai/v2/install | bash
 ```
-**Arch / CachyOS:** `sudo pacman -S git python ffmpeg yt-dlp nodejs npm`
 
-### 5.3 Install OpenCode
-Pick one:
+**Fedora**
 
+<!-- test: fedora -->
 ```bash
-# macOS / Linux / WSL
-curl -fsSL https://opencode.ai/install | bash
+sudo dnf install -y https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm
+sudo dnf install -y --allowerasing git ffmpeg uv dejavu-sans-fonts
+curl -fsSL https://opencode.ai/v2/install | bash
 ```
-```powershell
-# Windows (works anywhere Node.js is installed)
-npm install -g opencode-ai
+
+**Arch, CachyOS or Manjaro**
+
+<!-- test: arch -->
+```bash
+sudo pacman -S --needed git ffmpeg uv ttf-dejavu
+curl -fsSL https://opencode.ai/v2/install | bash
 ```
-Open a **new** terminal and check: `opencode --version`.
 
-> **Want a fuller beginner setup on Windows?** The author's [OpenCode starter kit for Windows](https://github.com/DesolateMartial553/opencode-starter-windows) installs OpenCode plus a pile of extra skills and agents with one line. It's optional. For clipping, only the steps in this guide are needed, and this toolkit's `clip.py` is newer than the copy inside that kit, so use the toolkit below.
+**Now close the terminal and open a new one.** Otherwise it doesn't know the new programs yet.
 
-### 5.4 Get a free model
-OpenCode ships with free models that need **no account and no key**.
+### Step 2: get the toolkit and check it
 
-1. Start it once: `opencode`
-2. Type `/models` and press Enter.
-3. Pick any model whose name ends in **`-free`** (for example `opencode/...-free`). The list changes over time; any free one works to start.
-4. Quit with `Ctrl+C` (or type `/exit`).
-
-For stronger models, `opencode auth login` lets you add a provider. Google's Gemini API and OpenRouter both have free tiers (<https://aistudio.google.com/apikey>, <https://openrouter.ai/keys>). Free models can be slower or less smart; if one stalls, switch with `/models`.
-
-### 5.5 Get the toolkit
 ```bash
 git clone https://github.com/DesolateMartial553/clipping-toolkit.git
 cd clipping-toolkit
+uv run tools/doctor.py --test
 ```
 
-**Linux / macOS / WSL:**
-```bash
-./setup.sh
-```
-This checks your programs, creates a Python virtual environment in `.venv/` and installs the transcriber. It also makes the `raw/` and `clips/` folders.
+The last command downloads the rest (about 500 MB, only this first time), checks everything and builds a small test clip. You want a list of lines that start with `ok` and then **"Everything needed is here."** If a line says `FIX`, do what it says below it and run the command again. Lines that say `note` are only for your information.
 
-**Windows (PowerShell)**, from inside the `clipping-toolkit` folder:
-```powershell
-python -m venv .venv
-.venv\Scripts\pip install -r requirements.txt
-mkdir raw, clips
-```
-From here on, **replace `.venv/bin/python` with `.venv\Scripts\python`** in any command you read. (`cut.sh` is a bash script and won't run in PowerShell; you don't need it, `clip.py` does the same job better.)
+You now have a folder called `clipping-toolkit` in your home folder. To see it, type `explorer .` on Windows, `open .` on a Mac, or `xdg-open .` on Linux. Three folders inside it matter, and they appear when they're needed:
 
-### 5.6 Install `/clipper`
-From inside the `clipping-toolkit` folder.
+| Folder | What goes in it |
+| --- | --- |
+| `raw` | the long videos |
+| `clips` | your finished clips |
+| `notes` | your list of campaigns, clips and results |
 
-**Linux / macOS / WSL:**
-```bash
-./install-skill.sh
-```
-**Windows (PowerShell):**
-```powershell
-$cfg = "$env:USERPROFILE\.config\opencode"
-New-Item -ItemType Directory -Force "$cfg\skills\clipper", "$cfg\commands" | Out-Null
-Copy-Item claude-skill\clipper\SKILL.md "$cfg\skills\clipper\SKILL.md" -Force
-Copy-Item opencode\commands\clipper.md "$cfg\commands\clipper.md" -Force
-```
-That puts the skill (the manual) and the `/clipper` command in OpenCode's config folder. If you use Claude Code instead of OpenCode, `./install-skill.sh` also installs it to `~/.claude/skills/clipper/`.
+All three stay on your computer. Nothing is uploaded.
 
-Then **open the skill file and edit the first few lines** with your own brand name, handles and channel ID (or just tell the assistant in your first message).
+### Step 3: start the assistant
 
-### 5.7 Your first clip, with the assistant
-Always start OpenCode from inside the toolkit folder so it can see `tools/`, `raw/` and `clips/`:
+Always start it inside the toolkit folder. In a new terminal that means:
+
 ```bash
 cd clipping-toolkit
 opencode
 ```
-Then type `/clipper` and press Enter. It will read (or create) `notes/progress.md`, give you a short status and offer a next step.
 
-1. **Get a source** (one you're allowed to use):
-   *"Download https://www.youtube.com/watch?v=VIDEO_ID into raw/ with yt-dlp."*
-   If you only get a low-quality file, ask it to use your browser cookies (`--cookies-from-browser chrome`). That is what the manual steps below do.
-2. **Transcribe:** *"Transcribe raw/<file>.mp4 in 5-minute pieces."*
-   Transcribing a whole long video in one go can run out of memory on a weak laptop, so it does it in windows.
-3. **Find moments:** *"Search the transcript for 3 moments that pass the clip selection filter, with start and end times and a hook for each."*
-4. **Preview:** *"Build a --draft preview of moment 1."* A draft renders at a quarter of the size in seconds.
-5. **Final render:** *"Looks good. Render the final, with loudness normalised."*
-6. **Package:** *"Write a title under 60 characters, a caption that asks a question, and three hashtags."*
-7. **Post it yourself.** The assistant stages things; **you** click Publish. That is deliberate.
-8. **Log it:** it updates `notes/progress.md` for you.
+1. Type `/models`, press Enter, and pick one marked **Free**. You need no account and no card. DeepSeek V4.1 Flash Free and Hy4.1 Flash Free don't keep what you type; several of the other free ones may use it for training. The list changes often.
+2. Type `/clipper` and press Enter. That loads the clipping instructions. It answers with a short status and asks what to do.
 
-### 5.8 The same thing by hand (no assistant)
-Everything the assistant does is just these commands, so you can always run them yourself:
+Tell it your channel name and handles once. It saves them in `notes/progress.md`.
+
+| Key or command | What it does |
+| --- | --- |
+| Esc | Stops what it's doing |
+| `/new` | Starts a fresh chat. Do this for every new video: free models get muddled in long chats. Then type `/clipper` again. |
+| `/undo` | Takes back the last step |
+| `/sessions` | Goes back to an earlier chat |
+| Ctrl+C | Closes it |
+
+The assistant can use the clipping tools freely. For anything else on your computer it asks first. Read what it wants to do. If you don't understand it, say no and ask what the command does. Never paste passwords or login codes into it.
+
+### Step 4: make your first clip
+
+Type these one at a time, with your own video and names. Wait for each to finish.
+
+1. *Download "https://www.youtube.com/watch?v=VIDEO_ID" as ep1.* It has to be a video you're [allowed to use](#8-use-footage-youre-allowed-to-use). If a campaign gives you a file, put it in the `raw` folder yourself and tell the assistant its name.
+2. *Transcribe it.* An hour of video takes 5 to 20 minutes. The first time it also downloads the speech model (about 150 MB).
+3. *Find the 5 best moments. For each one give me the start, the end, the exact words and a hook.*
+4. **Check them yourself.** Open the video at those times. Free models sometimes make up quotes. If the words aren't in `raw/ep1.segments.txt`, the moment isn't real.
+5. *Make a draft of number 2.* Watch it in the `clips` folder.
+6. *Start 2 seconds later and change the hook to "He was sure it was Italy".* Repeat until it's right.
+7. *Now the final version, with my watermark and even loudness.*
+8. *Write a title under 60 characters and a caption that ends with a question.*
+9. **You upload it.** The assistant never publishes for you.
+10. *Log it: posted on YouTube today, this is the link: ...*
+
+**Very long stream?** Say *"Download only the sound first"*, let it find the moments, then have it download only those parts of the video.
+
+**Clipping someone who is live right now?** *"Watch the chat of twitch.tv/NAME for the next 3 hours, the stream has been going for 1 hour 32 minutes."* It writes down when the chat goes wild.
+
+### Step 5: add your voice
+
+This is what makes the clip yours ([section 3](#3-add-something-of-your-own-or-few-people-will-see-it)).
+
+1. Record 5 to 10 seconds with your phone's voice recorder, in a quiet room, close to the phone.
+2. Send the file to your computer (email, Google Drive, a cable, or the free app [LocalSend](https://localsend.org)) and put it in the `raw` folder.
+3. *Build it again with my voice from raw/me1.m4a at the start.*
+
+The clip gets quieter while you speak and comes back when you stop.
+
+### The same thing without the assistant
+
+The assistant only types commands, and you can type them too:
+
 ```bash
-# 1. download
-yt-dlp -o "raw/%(title)s.%(ext)s" "https://www.youtube.com/watch?v=VIDEO_ID"
-
-# 2. transcribe (writes video.segments.txt, video.words.json, video.srt next to the video)
-.venv/bin/python tools/transcribe.py raw/video.mp4
-
-# 3. read raw/video.segments.txt, pick START and END in seconds, then preview
-.venv/bin/python tools/clip.py raw/video.mp4 858 884 clips/test.mp4 \
-  --words raw/video.words.json --hook "He thought it was Turkey" --draft
-
-# 4. final render
-.venv/bin/python tools/clip.py raw/video.mp4 858 884 clips/final.mp4 \
-  --words raw/video.words.json --hook "He thought it was Turkey" \
-  --tag "STREAMER x GUEST" --watermark "@YourChannel" \
-  --loudnorm --cta "Who's right? Comment"
+uv run tools/get.py "https://www.youtube.com/watch?v=VIDEO_ID" ep1
+uv run tools/transcribe.py raw/ep1.mp4
+uv run tools/clip.py raw/ep1.mp4 14:18 14:44 clips/ep1-paris.mp4 --hook "He was sure it was Italy" --draft
+uv run tools/clip.py raw/ep1.mp4 14:18 14:44 clips/ep1-paris.mp4 --hook "He was sure it was Italy" --tag "STREAMER x GUEST" --watermark "@YourChannel" --voice raw/me1.m4a --cta "Would you have got it?" --loudnorm
 ```
-On Windows, put the whole command on one line (PowerShell's line-continuation character is a backtick, not `\`), and use `.venv\Scripts\python`.
 
-Every option is explained in the [README](../README.md#clippy-the-main-clip-builder).
+After the second one, open `raw/ep1.segments.txt` and look for your moment. Its times can go straight into the third. Every option is in the [README](../README.md#clippy-build-the-clip).
 
-### 5.9 Troubleshooting
+### When something goes wrong
+
+Run `uv run tools/doctor.py --test` first: it finds most problems and tells you the fix. You can also paste the error into the assistant.
+
 | Problem | Fix |
 | --- | --- |
-| `ffmpeg` / `yt-dlp` / `python` "not found" | Close the terminal and open a new one. If it still fails, the install didn't finish; rerun the install line. |
-| `opencode` "not found" | New terminal. If it still fails, run `npm install -g opencode-ai` again, or on Windows check that `%AppData%\npm` is on your PATH. |
-| `/clipper` isn't listed | Re-run step 5.6 and restart OpenCode. The command file must be at `~/.config/opencode/commands/clipper.md`. |
-| Free model is slow, loops or refuses | `/models` and pick a different `-free` model. Keep tasks small and specific. |
-| Transcribing freezes or crashes the computer | Cut the video into pieces first: `ffmpeg -ss 0 -t 300 -i in.mp4 -c copy part1.mp4` (5-minute pieces), then transcribe each. Or use the `tiny.en` model: `tools/transcribe.py file tiny.en`. |
-| Captions show as empty boxes | You used an emoji. Remove it. Or pick another font: `--font "Arial"`. |
-| Caption font looks wrong on Windows/macOS | Pass `--font "Arial"` (or set the `CLIP_FONT` environment variable). |
-| YouTube download is only 360p | Use `--extractor-args "youtube:player_client=tv_embedded" --cookies-from-browser chrome`. |
-| Upload says "daily limit reached" | Each platform limits uploads per day. Wait 24 hours or verify the account yourself. Don't batch-upload ten at once. |
+| `git`, `uv`, `ffmpeg` or `opencode` "not found" or "not recognized" | Close the terminal and open a new one. Still there? Run that install line again. |
+| "No such file or directory" for `tools/...` | You're not in the toolkit folder. Type `cd clipping-toolkit`. |
+| `/clipper` isn't in the list | Start `opencode` inside the toolkit folder and give it a few seconds. If it's still missing, close it, run `opencode reload`, and start it again. |
+| The assistant is slow, repeats itself or gets confused | `/new`, then `/clipper`. If that doesn't help, pick another free model with `/models`. |
+| Part of your text is missing in the clip | It had a `$` in it. In your own commands, put that text in single quotes: `'He lost $500'`. |
+| A download fails or looks blurry | `uv sync --upgrade-package yt-dlp`, then try again. |
+| The video needs a login | Add `--cookies firefox` (log in with Firefox first). On Windows, Chrome and Edge usually don't work for this. Sites can ban accounts that download a lot, so only do it when you have to, and not with your main account. |
+| Wrong words in the captions | Ask for the `small.en` model for that part. It's slower and makes fewer mistakes. |
+| Emoji show up as outlines or boxes | Leave them out of the video and put them in the post's text. |
 
-## 6. Path B: free apps only
+**To update everything:** `git pull`, then `uv sync --upgrade`, then `opencode upgrade`.
 
-No terminal, no AI assistant. Works on a phone or any laptop.
+---
 
-### B1. Desktop workflow (Windows, macOS, Linux)
-1. **Download the source** with `yt-dlp` (one command) or an app front end. If you can't use the terminal, a browser extension or a reputable downloader site works, but only for sources you're allowed to use.
-2. **Watch and take notes.** Write down timestamps of moments with an argument, a number or take, an admission, or a wrong guess with a payoff ([section 8](#8-choosing-moments-that-work)). Faster: paste a transcript into a free AI chat and ask it to list quotable moments. To get a transcript: YouTube's own transcript (video description > "Show transcript") or Buzz.
-3. **Edit in CapCut desktop** (or DaVinci Resolve / Kdenlive if you want fully free with no paywalled features):
-   - New project, ratio **9:16**.
-   - Drag the source in. Put the full 16:9 video in the middle and a **blurred, zoomed copy** behind it (duplicate the clip, scale to fill, add Blur). Or crop to fill if the subject is centred.
-   - Trim to the 15 to 30 second moment. Cut dead air inside it.
-   - **Auto captions**, then fix the spelling by hand. Make them big, centred in the lower-middle, and highlight the key word.
-   - Add a **hook text** in the first 2 seconds, and a small **creator tag** ("STREAMER x GUEST").
-   - Add a **small watermark** with your handle, bottom-right, low opacity.
-   - Add a final line that asks a question ("Who's right?").
-   - Export **1080x1920, 30 fps**, MP4.
-4. **Check on your phone** before posting. Watch it muted: do the captions carry it?
-5. **Upload** to YouTube Shorts, TikTok and Reels ([section 9](#9-posting-and-growing)).
+## 5. Route B: free apps only
 
-### B2. Phone-only workflow (Android / iPhone)
-1. Source: screen-record or use a downloader app **only if the source permits it**. Many campaigns hand you a source link or a Drive folder.
-2. Edit in **CapCut** or **VN**: new project, 9:16, import, trim, **auto captions**, hook text, small watermark. VN exports without a watermark on the free tier.
-3. Export 1080p, post from the platform's app.
-4. Schedule posts in each app so you can batch your edits and post at the best times.
+### Which app
 
-### B3. Let a free AI find the moments
-OpusClip and Vizard (free tiers) take a long video link and propose clips with captions. They save time finding moments, but:
-- Free tiers are capped and may watermark. Check the current limits.
-- Their picks are often generic. Run each pick through the [selection filter](#8-choosing-moments-that-work).
-- Their auto captions have mistakes. Proofread.
-- Automated output across many accounts looks the same and can trigger reduced reach. Make each clip your own with a real hook and tighter trim.
+| You have | Use | Free captions | Watermark |
+| --- | --- | --- | --- |
+| **iPhone or Android** | **Edits**, by Instagram | Yes | No |
+| **Windows PC, Mac or Chromebook** | **Clipchamp**, by Microsoft: an app on Windows, [app.clipchamp.com](https://app.clipchamp.com) in Chrome or Edge on the others | Yes | No, up to 1080p. Stay away from items marked premium. |
+| **Linux**, or a computer without good internet | **[Shotcut](https://shotcut.org)** | Yes: **View > Subtitles**, then **Detect speech** | No |
 
-### B4. Free tools cheat-sheet by device
-| You have | Use |
+**YouTube Create** (phone, some countries) is a good second choice. **CapCut** is popular, but its automatic captions now need the paid plan. **OpusClip** and **Vizard** find moments for you, but their free plans are only good for a try: OpusClip adds a watermark and deletes exports after 3 days, Vizard stops at 720p and 60 credits a month.
+
+### Find the moment without watching everything
+
+1. Open the video on YouTube on a computer. In the description, click **Show transcript**.
+2. Select all of it, copy it, and paste it into any free AI chat (ChatGPT, Gemini, Claude), with this:
+
+> This is a transcript with times. Find the 5 best moments for a 15 to 40 second clip. Each needs an argument, a bold opinion or number, an honest admission, or a wrong guess with a payoff. For each, give the start and end time, the exact words, and a hook of at most 8 words. Only use words that are really in the transcript.
+
+3. **Check every one in the video.** AI chats make up quotes and times.
+
+### Edit it
+
+The steps are the same in every app:
+
+1. Get the video file from the campaign or the creator ([section 8](#8-use-footage-youre-allowed-to-use)).
+2. Start a project in **9:16** (vertical) and put the video in.
+3. **Cut to the moment.** Start at the first interesting word. Cut out pauses. Stop right after the payoff.
+4. **Fill the frame.** If the video is wide, keep all of it in the middle with a blurred copy behind it (Clipchamp calls this **blur fill**), or zoom in on the person who talks.
+5. **Turn on automatic captions**, then read them all and fix the mistakes, names above all. Make them big and put them a little below the middle.
+6. **Add the hook**: one line of large text for the first 2 seconds.
+7. **Record your voice** over the start: 5 to 10 seconds. This is what makes it yours.
+8. Add your @handle, small. Keep all text out of the top, the bottom third and the right edge: the apps put their buttons there.
+9. Export at **1080p**. Watch it once on a phone without sound. Do you still get it?
+
+---
+
+## 6. Set up your accounts
+
+- **Make separate accounts for clipping**, not your personal ones: YouTube, TikTok and Instagram. The same name, picture and short bio on all three.
+- **Pick one subject** (one game, one kind of podcast, one creator) and stay with it. The apps learn who to show you to, and campaigns want accounts that fit.
+- Turn on **two-factor login** everywhere.
+- Don't look like the creator you clip. No copied name or profile picture. "Clips of X, fan page" is fine if the campaign agrees.
+- Post a few normal clips before you apply to campaigns. Many look at your account first.
+
+## 7. Find a campaign
+
+| Where | Posts on | Good to know |
+| --- | --- | --- |
+| **[Content Rewards](https://contentrewards.com)** (used to be part of Whop, which still handles the payments) | YouTube, TikTok, Instagram; each campaign chooses | 18+, no exceptions. **Send in your link within 30 minutes of posting.** One campaign per post. Takes 10% on most campaigns. Pays out from $10, after an ID check. |
+| **[Klippify](https://klippify.com)** | TikTok and Instagram only | From 13 with a guardian's consent. Pays out from $20. |
+| **[Vyro](https://vyro.com)** | Each campaign chooses | Other sites say most campaigns need about 5,000 views on a clip before it pays. That's a lot for a new account. |
+
+There are others, such as Clipping.io, Promote.fun and Vues. They weren't checked for this guide, so read their terms first.
+
+**How to choose one.** Take the pay per 1,000 views, and multiply it by the views your clips really get. A $3 campaign that needs 10,000 views pays you nothing if your clips get 800. Then look at:
+
+- the smallest number of views that pays
+- how much of the budget is left
+- how many people already clip it
+- whether there's plenty of good footage
+- the rules
+
+**Rules that often mean $0 if you break one:** viewers from the wrong country, too few likes and comments for the views, a missing watermark or hashtag, AI voices, footage from the wrong source, sending the link too late, and changing or deleting the post afterwards.
+
+**Routine for every paid post:**
+
+1. Open the campaign's page and read the rules again.
+2. Say that it's paid (see below).
+3. Post it, and check that it's public.
+4. Copy the link and send it in straight away.
+5. Leave the post alone. Don't edit or delete it.
+6. Write it down: date, app, campaign, link.
+
+Approval can take a while. Don't count on money until it's in your account.
+
+**Say that it's paid.** The law asks for it in many countries, and so do the platforms and most campaigns. In the UK, start with "Ad" or "#ad", where people see it without tapping "more". In the US it has to be clear and easy to notice. Then use the app's own switch as well:
+
+- **YouTube:** in the video's details, **Show more**, then **Paid promotion**.
+- **TikTok:** before posting, **More options > Content disclosure and ads > Disclose commercial content**.
+- **Content Rewards** wants it at the start of the clip itself. In the toolkit, `--tag "Ad"` does that.
+
+## 8. Use footage you're allowed to use
+
+- **What a campaign gives you.** Use exactly the videos or folder it names, and nothing else.
+- **What a creator allowed in writing.** A message is enough. Save a screenshot. Small streamers often say yes, because it helps them.
+- **Creative Commons videos.** YouTube's search filters can show only these. Credit the creator.
+- **Your own videos and streams.**
+
+"No copyright intended" and "credit to the owner" don't give you any rights. The riskiest things to clip are films, TV, music and big sports.
+
+Asking a creator can be this short:
+
+> Hi! I'd like to post short clips of your streams on my page [name]. I'll tag you in every one, and take down anything you don't like. Is that OK?
+
+## 9. Choose moments people watch
+
+Cut a moment only if it has at least one of these:
+
+| It has | Example |
 | --- | --- |
-| Windows PC, weak | CapCut desktop, Clipchamp (built into Windows), Shotcut |
-| Windows/Mac PC, decent | DaVinci Resolve + Buzz for transcripts |
-| Linux | Kdenlive + Buzz, or Path A |
-| iPhone / Android | CapCut or VN |
-| Only a school Chromebook | CapCut web editor in the browser |
+| **An argument.** People pick a side in the comments. | Two guests who can't agree on what's fair |
+| **A bold opinion or number** | "Nobody under 25 should buy a car" |
+| **An honest admission** | "I'm still scared of losing it all" |
+| **A wrong guess with a payoff** | He's sure it's Italy. It's France. |
 
-## 7. Getting source footage legally
+Leave out explanations, long stories, and anything you'd have to introduce first.
 
-Only clip footage you have permission to use:
-- **A clipping campaign's own source** (the brief links the allowed episodes or streams).
-- **Written permission** from the creator (a DM or email is enough; save a screenshot).
-- **Creative Commons** videos (YouTube's search filter: Features > Creative Commons) when you credit the creator.
-- Your own footage.
+**The hook** is the text (and your voice) in the first 2 seconds. It should open a question, not describe the video.
 
-Be careful with: movies and TV, music (even playing in the background), and big-network sports. They have the highest copyright risk (see [section 10](#10-risks-and-scams)). Never pretend to be the original creator.
+| Weak | Better |
+| --- | --- |
+| "Geoguessr highlights #9" | "He was sure it was Italy" |
+| "Interview with a millionaire" | "He admits what still scares him" |
+| "You will NEVER guess this" | "Who's right here?" |
 
-## 8. Choosing moments that work
+The hook has to be true. If the clip doesn't deliver it, people leave, and the app notices.
 
-Before cutting, ask: **does this moment have at least one of these?**
-1. **An argument or disagreement** between two people ("who's right?"). It drives comments.
-2. **A take or a number** said outright, which someone could disagree with.
-3. **A vulnerable or contrarian admission** ("I'm still scared of falling off").
-4. **A wrong guess with a payoff** ("He thought Turkey... it's the USA").
+**Check every clip before you post it:**
 
-Skip pure explanations, long stories, "here's how X works", and anything where the hook is only a label.
+- [ ] It starts in the middle of something, not with "so, anyway"
+- [ ] It's 15 to 40 seconds long, with the pauses cut out
+- [ ] It stops right after the payoff, never in the middle of a sentence
+- [ ] It has something of yours in it: voice, fact, opinion
+- [ ] The captions are big and correct, names included
+- [ ] No text is hidden behind the app's buttons
+- [ ] It makes sense without sound
+- [ ] The campaign's rules are all met
 
-**Hooks and titles**
-- The hook is a **gap or an admission, never a label**. "He admits..." beats "The #9 best travel spot".
-- Titles: hook first, under about 60 characters.
-- The hook must be supported by what's actually said.
+More detail is in the [clip playbook](clip-playbook.md).
 
-**Quality bar** (every clip)
-- 15 to 30 seconds. Viewers drop off whatever the length, so shorter wins unless the payoff is at the end.
-- Cut dead air inside the clip, not just the ends.
-- End on the payoff and stop. Never mid-sentence.
-- A creator tag in the first second.
-- Big, readable, **correctly spelled** captions.
-- Even loudness (about -14 LUFS).
-- End on a **question** ("Who's right? Comment"), not "follow for more".
-- No emoji in burned-in text (they can render as boxes).
-- On gaming footage, check the HUD and face cam survive the vertical crop.
+## 10. Post, then learn from the numbers
 
-More detail: [`clip-playbook.md`](clip-playbook.md).
+- **One or two good clips a day**, on each app. Ten at once compete with each other.
+- **Post when your viewers are awake.** For the US, Canada and the UK together, that's about 5pm to 2am UK time (noon to 9pm New York).
+- **Use the same clip on all three apps**, unless a campaign says otherwise. Post it separately on each. Don't share a TikTok download with its logo to the others.
+- **Answer the comments in the first hour**, and pin one with a question.
+- **Never post someone else's clip.** Cut your own.
 
-## 9. Posting and growing
+**Once a week**, write down for every clip: views, how many people kept watching instead of swiping away, average watch time, comments, and the countries your viewers are in. Then compare:
 
-1. **Post 1 to 2 clips a day** per platform, not ten. Several at once split the small test audience the feed gives each new clip across your weaker clips.
-2. **Post in your audience's evening.** For a US/Canada/UK audience that is roughly 12pm to 9pm US Eastern (5pm to 2am UK).
-3. **Pin a comment that asks an opinion question** and **reply to every comment in the first hour.** Comments are the cheapest growth lever you have.
-4. **Cross-post** the same clip to all three platforms. Make a compressed copy per platform if needed. Don't re-edit for each unless a campaign says so.
-5. **Never reuse another clipper's clip.** Cut your own.
-6. **Log it.** Date, platform, hook, link, views at 48 hours and 7 days.
-7. **Weekly review:** look at views, average view duration and engaged views per clip, plus where viewers live. Which hook type worked? Do more of that. Treat it as small-sample guesswork, not law.
-8. **Each platform has its own daily upload cap**, so a big batch can use it up.
+- Which kind of moment did best? Make more of those.
+- Do people leave in the first 2 seconds? The hook is the problem.
+- Do they leave in the middle? It's too long.
+- Are most clips stuck at almost no views? Go back to [section 3](#3-add-something-of-your-own-or-few-people-will-see-it) and check your account status.
 
-## 10. Risks and scams
+One hit doesn't prove much, and neither does one flop. Look at ten clips before you change your approach.
 
-- **Reused content.** Since October 2026 YouTube reduces recommendation reach for Shorts that reuse others' footage without original transformation. Captions, hook cards, zooms and watermarks are overlays and may not count as transformation. What does help: your own voice or a clear point of view, reaction or commentary, a distinctive edit. If a run of clips gets single-digit views, this may be why.
-- **Content ID.** Audio fingerprinting with no fair-use weighing. Background music (stream music, game soundtracks, bar ambience) can trigger a claim. A claim alone isn't a strike; a manual takedown is. Three strikes in 90 days can end a channel. Sports and TV are the highest risk.
-- **Paid-promotion rules.** Posting clips for pay is advertising in many countries (UK ASA, US FTC). Follow each campaign's disclosure rules (usually its hashtag) and your country's rules.
-- **AI voices and video.** Many campaigns ban them. Check before adding any.
-- **Scams.** Never pay to join a campaign, a "clipping agency", a course that promises income, or a "verification fee". Never give out your password, a login code or your Google/TikTok account access to anyone. Real payout platforms ask for identity verification (KYC) inside their own site, not through random DMs.
-- **Don't impersonate the creator.** Always make clear whose content it is.
-- **Account safety.** Keep clipping accounts separate from personal ones. Use two-factor login.
+## 11. Stay out of trouble
 
-## 11. Your first week
+- **Copyright claims and strikes are different.** YouTube's Content ID finds music and video automatically. A *claim* usually means the owner gets the money, or the video is blocked. A *strike* comes when an owner has your video removed, and three within 90 days can end your channel. Even music in the background of a stream can get you a claim.
+- **Scams.** Nobody honest needs your password, a login code or a "verification fee". Real sites check your ID on their own website, not in a chat. Be careful with "agencies" that write to you first.
+- **Never buy views, likes or followers.** Campaigns check, and they ban you and keep the money.
+- **AI voices and AI video** are forbidden in many campaigns. Use your own voice.
+- **Tax.** Money from clipping is income. In the UK, the first £1,000 of trading income in a tax year is tax-free; above that you have to register with HMRC. Other countries have their own limits. Keep a list of what you're paid.
+- **Look after yourself.** Once a month, work out what you earn per hour. If it stops being worth it, stop or change something.
 
-- [ ] **Day 1:** pick your path. Path A: do 5.2 to 5.6. Path B: install CapCut/VN. Make the three accounts (YouTube Shorts, TikTok, Instagram) with one generic name, a clean profile picture and a short bio.
-- [ ] **Day 2:** read 2 campaign briefs on Whop Content Rewards (join only free ones). Write down the rules. Pick one with simple rules and footage you can use.
-- [ ] **Day 3:** make **3 clips** using the selection filter. Don't post yet. Watch them muted on your phone.
-- [ ] **Day 4:** post 1 to 2 clips. Pin a question comment, reply to everything.
-- [ ] **Day 5 to 6:** post 1 to 2 more per day. Start a tracking sheet.
-- [ ] **Day 7:** weekly review. Which hook worked? What would you change? Decide: keep this campaign or look for another.
+## 12. Your first week
 
-After the first week, aim for a steady 1 to 2 clips a day per platform, and review weekly. Consistent small improvements beat chasing one viral clip.
+- [ ] **Day 1.** Pick a route. A: steps 1 to 3 in [section 4](#4-route-a-the-toolkit-with-a-free-ai-assistant). B: install the app. Make your accounts.
+- [ ] **Day 2.** Watch 30 good clips about your subject. Write down each hook and what happens in the first 2 seconds.
+- [ ] **Day 3.** Get footage: read two campaigns completely and pick the simpler one, or ask a small streamer.
+- [ ] **Day 4.** Make 3 clips. Don't post them yet. Go through the checklist in [section 9](#9-choose-moments-people-watch), and show them to someone who tells you the truth.
+- [ ] **Day 5.** Post the best one on all three apps. Answer every comment.
+- [ ] **Day 6.** Post the next one. Change one thing, for example the hook or your voice.
+- [ ] **Day 7.** Look at the numbers and write down what you learned. Plan next week: one or two clips a day.
+
+Then keep going until you have 20 clips. Only after that can you tell whether it works for you.
+
+## 13. Where the facts come from
+
+**Money and rules on the platforms**
+- YouTube: [changes to the partner programme in 2027](https://support.google.com/youtube/answer/12843009), [fan funding](https://support.google.com/youtube/answer/13429240), [original content on Shorts](https://support.google.com/youtube/blog/470890423/prioritizing-original-content-on-shorts) (quotes from [Social Media Today](https://www.socialmediatoday.com/news/youtube-updates-shorts-algorithm-to-put-more-focus-on-original-content/831976/) and [Android Authority](https://www.androidauthority.com/youtube-shorts-promoting-original-content-reposts-3718668/)), [paid promotion](https://support.google.com/youtube/answer/154235)
+- Instagram: [rewarding original creators](https://creators.instagram.com/blog/rewarding-original-creators-on-instagram), [original content guidelines](https://creators.instagram.com/original-content-guidelines)
+- TikTok: [Creator Rewards](https://support.tiktok.com/en/business-and-creator/creator-rewards-program/creator-rewards-program), [paid content](https://ads.tiktok.com/resources/help/article/how-to-turn-on-the-commercial-content-disclosure-setting-in-tiktok)
+
+**Campaign sites:** [Content Rewards FAQ](https://contentrewards.com/faq) and [terms](https://contentrewards.com/terms), [Klippify terms](https://app.klippify.com/terms-of-service)
+
+**Apps:** [Edits](https://creators.instagram.com/blog/edits-video-creation-app), [Clipchamp plans](https://support.microsoft.com/en-us/clipchamp/what-are-the-clipchamp-paid-plans-and-how-do-they-work), [Shotcut speech to text](https://forum.shotcut.org/t/subtitles-speech-to-text/46306), [YouTube Create](https://support.google.com/youtube/answer/13952912), [OpusClip prices](https://www.opus.pro/pricing), [Vizard prices](https://vizard.ai/pricing), [OpenCode's free models](https://opencode.ai/docs/zen), [yt-dlp on using your account](https://github.com/yt-dlp/yt-dlp/wiki/Extractors)
+
+**Law:** [UK advertising rules, October 2026](https://www.lewissilkin.com/insights/2026/10/23/new-influencer-guidance-from-the-asa-cap-and-cma-what-has-changed-and-what-to-d-102o6ar), [UK trading allowance](https://www.gov.uk/guidance/tax-free-allowances-on-property-and-trading-income). This guide isn't legal or tax advice.
+
+The view numbers in section 1 come from one small clipping channel. They show what can happen, not what will.

@@ -1,26 +1,24 @@
-# What to copy from successful clip videos
+# What to copy from successful clips
 
-Patterns noticed when studying clipping tutorials and top short-form clips. Income claims inside such videos are marketing and unverified; copy the editing, not the promises.
+Patterns from clipping tutorials and from short videos that did very well. The income claims in such videos are advertising: copy the editing, not the promises.
 
-## Patterns worth copying
-1. **Hook in the first 2 seconds:** a question or bold claim, with on-screen text at the same time.
-2. **Big word-by-word captions,** one word highlighted, centred over the content rather than at the very bottom.
-3. **A visual change every 2 to 4 seconds:** a zoom punch-in, a cut to a graphic or overlay. Never a static talking shot. Movement ties directly to skip rate.
-4. **Sound effects at transitions:** risers to build hype, impact hits on dramatic lines, whooshes between scenes. (Check campaign rules first: some ban any audio over the dialogue.)
-5. **Don't just centre-crop 16:9 sources.** Stack the clip over a blurred, zoomed copy of itself. `clip.py` does this by default.
-6. **Pick one caption style and keep it** across the channel.
-7. **Serif or editorial fonts** can look more authentic than corporate sans.
-8. **One clear call to action at the end** ("comment X"), and a tight beat structure for 40 to 60 second clips (numbered list, countdown).
-9. **Study what's already viral in your niche,** work out why, and rebuild with your own twist.
+## Worth copying
 
-## Alternate style worth testing (one example, not a rule)
-A reel that read out absurd chat messages used one static pull-quote caption (for example `"Stream faster" 😭`) for the whole clip, with no separate hook card, in a plain pillarboxed frame. It ended on a genuine reaction beat. Try the static quote caption for a "reading messages" format only; word-by-word captions stay the better default.
+1. **A hook in the first 2 seconds:** a question or a bold claim, said and shown at the same time.
+2. **Big word-by-word captions**, one word highlighted, a bit below the middle and not at the very bottom. `clip.py` does this.
+3. **Something changes every 2 to 4 seconds:** a zoom, a cut, a picture. A shot that never moves loses people.
+4. **Sound effects on the turns:** a riser before the payoff, a hit on a strong line, a whoosh between scenes. Check the campaign's rules first; some forbid any added sound.
+5. **Don't just crop a wide video.** Show all of it over a blurred copy of itself. `clip.py` does this by default.
+6. **Choose one caption style and keep it** for the whole channel.
+7. **Serif fonts** can look more personal than the usual sans. Try one with `--font`.
+8. **One clear question or request at the end.** Clips of 40 to 60 seconds need a tight structure as well, such as a countdown.
+9. **Study what already does well in your subject**, work out why, and make your own version with your own view.
 
-## Ideas not built yet
-- Hook-formula list and a title/description generator (titles under 60 characters).
-- A bundled sound-effect pack (whoosh, impact, riser), synthesised or properly licensed.
-- A niche research script: pull top videos' views, length and titles with yt-dlp, then work out why they worked.
+## Another style to try
 
-## Cautions
-- Clipping other people's footage as a business carries reused-content and copyright risk. Only clip sources you're permitted to use.
-- Be wary of third-party "clipper" services that ask you to connect accounts. This local pipeline covers the same ground.
+A clip in which someone read out absurd chat messages used one quote on the screen the whole time (`"Stream faster"`), no hook card, and a plain frame. It ended on a real reaction. That suits "reading messages" clips; for everything else, word-by-word captions are the better choice.
+
+## Be careful
+
+- Clipping other people's videos brings reused-content and copyright risks. Use only footage you're allowed to use, and add something of your own ([playbook, parts 2 and 8](clip-playbook.md)).
+- Some "AI clipper" sites want full access to your accounts so that they can post for you. You don't need that: everything here runs on your own computer, and you upload the clip yourself.

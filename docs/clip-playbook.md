@@ -1,80 +1,90 @@
 # Clip playbook
 
-A working method, in the order you use it. It comes from watching a small channel's numbers, where a few clips got most of the views. Treat it as strong hypotheses from a small sample, not laws.
+A working method, in the order you use it. The [beginner guide](free-clipping-guide.md) explains the basics; this page is the detail behind it. Part of it comes from the numbers of one small channel, where a few clips got most of the views. Treat those parts as good guesses, not laws.
 
 ## 1. Choose the moment (before you cut anything)
 
 Cut a moment only if it has at least one of:
 
-1. **An argument or disagreement** between two people ("who's right?"). This is the biggest lever for comments.
-2. **A take or a number** said outright: a figure or claim someone could disagree with.
-3. **A vulnerable or contrarian admission** ("I'm still scared of falling off").
+1. **An argument** between two people ("who's right?"). People pick a side in the comments.
+2. **A bold opinion or number**, said outright: something people can disagree with.
+3. **An honest or surprising admission** ("I'm still scared of falling off").
 4. **A wrong guess with a payoff** ("he thought Italy... it's France").
 
-Reject pure explanations, long stories, "here's how X works", and anything whose hook is only a label. The top performers shared tension, an admission, or a wrong guess with a payoff.
+Leave out explanations, long stories, "here's how X works", and anything whose hook is only a label.
 
-Don't trust a source guide's timestamps. Transcribe a wider window, then confirm the quote really exists before you build. The hook text must be supported by what is actually said.
+Don't trust other people's timestamps, and don't trust an AI's quotes. Find the words in the transcript, and read a minute before and after them. The hook has to be supported by what is really said.
 
-## 2. Hook and title
+## 2. Add something of your own
+
+YouTube (since 1 October 2026) and Instagram (since 30 April 2026) show a clip to fewer people if it only reuses someone else's video. Captions, hook cards, zooms, borders and watermarks don't count as your own work. These do:
+
+| What | How |
+| --- | --- |
+| **Your voice**: what's about to happen, why it matters, why you disagree | Record 5 to 10 seconds on your phone, then `--voice raw/me1.m4a` |
+| **A fact the viewer doesn't have** | In your voice, or in the hook |
+| **Your opinion**, so people can argue with it | `--hook` or `--cta` |
+| **A comparison** with something said earlier | Build one video out of the two parts in a free editor |
+| **Your reaction** on camera | Film yourself, and combine the two in a free editor |
+
+Some campaigns forbid added sound or changes. Follow them, and expect less reach.
+
+## 3. Hook and title
 
 - A hook is **a gap or an admission, never a label.** "He admits..." / "He thought X... it's Y" / the quote itself / "Who's right?"
-- A bare label ("The #9 travel spot of 2027") did far worse than clips with a gap or admission.
-- Titles: hook first, under about 60 characters, subject's name where it fits.
-- Don't write "you'll NEVER guess". It's a label with extra steps.
-- Draft the title and the cover frame before you call a clip ready.
+- A bare label ("The #9 travel spot of 2027") did far worse than clips with a gap or an admission.
+- Titles: hook first, under 60 characters, the person's name where it fits.
+- Don't write "you'll NEVER guess". It says nothing.
+- Write the title and choose the cover picture before you call a clip ready.
 
-## 3. Quality checklist (every clip, before it's done)
+## 4. Quality checklist (every clip, before it's done)
 
 A campaign's own rules always beat this list.
 
-1. **Trim dead air inside the clip**, not just at the ends (use `jumpcut.py`).
-2. **Land on the payoff and stop.** End on the complete reaction or punchline, never mid-sentence. Read the transcript past your end point to be sure.
-3. **Favour 15 to 30 seconds.** Average view time was about 16 to 21 seconds whatever the clip length, so a longer clip just loses more of its audience.
-4. **Creator/context tag in the first second** (`--tag`) so cold scrollers know the source.
-5. **Zoom on the real hype beat** (`--zoom-at`), not a fixed timer.
-6. **Make the payoff word bigger** (`--emphasize`).
-7. **Name card on the reveal** (`--namecard`) when there's a named subject. Keep it accurate.
-8. **Normalise audio** (`--loudnorm`).
-9. **Pattern-interrupt in the first 1 to 3 seconds**, such as a half-second flash of the payoff, for reveal and countdown formats. Skip it for argument clips whose hook is already on screen.
-10. **End with a question**, not "follow me". "WHO'S RIGHT? COMMENT" beats "FOLLOW FOR MORE". Save follow prompts for a real numbered series.
-11. **A small persistent channel watermark** (`--watermark`), once per channel, separate from the source-creator tag.
-12. **Disclosure.** Check each campaign's rules and your country's advertising rules on paid promotion.
-13. **Loops** only suit static backgrounds and match cuts. Judge a loop by retention, not view count.
-14. **Gaming footage:** check that the HUD, killfeed and face cam survive the 9:16 layout. `--layout crop` can delete them.
-15. **No emoji in burned-in text.** DejaVu draws them as empty boxes. Extract a frame and read it.
+1. **Cut the pauses inside the clip**, not only at the ends (`jumpcut.py`).
+2. **Stop on the payoff.** End on the whole reaction or punchline, never in the middle of a sentence. Read the transcript past your end point to be sure.
+3. **15 to 40 seconds.** Shorter is usually better: on the small channel people watched for 16 to 21 seconds on average, however long the clip was. Go to 60 only if every second earns it.
+4. **Something of your own** is in it (part 2).
+5. **Say who or what this is** in the first seconds (`--tag`), for people who don't know the creator.
+6. **Zoom on the real beat** (`--zoom-at`), not on a timer.
+7. **Make the payoff words bigger** (`--emphasize`).
+8. **A name card at a reveal** (`--namecard`), if there's a name to show. Check that it's right.
+9. **Even loudness** (`--loudnorm`).
+10. **Countdowns and reveals:** try half a second of the payoff at the very start. Skip it for arguments; their hook is already on the screen.
+11. **End with a question**, not "follow me" (`--cta`). "WHO'S RIGHT?" beats "FOLLOW FOR MORE".
+12. **Your handle, small** (`--watermark`). It sits under the captions, where the apps don't cover it.
+13. **Captions are correct.** Read them all, names above all.
+14. **Game footage:** check that the HUD, killfeed and face cam are still there. `--layout crop` can cut them off.
+15. **No emoji in the text on the video.** They come out as outlines or empty boxes. Put them in the post's text.
+16. **Paid clip?** It says so (part 5).
+17. **Watch the final file once on a phone**, first without sound, then with.
 
-## 4. Campaign work (paid clipping programmes)
+## 5. Paid campaigns
 
-- **Read the rules first and score the campaign:** payout per 1,000 views multiplied by the views your account really gets (not what you hope for), minimum payout, budget left, how many creators compete, how strict the rules are, source quality, Content ID risk, and effort per clip. Drop a campaign if earnings per hour are poor.
-- **One failed hard rule can mean $0.** Typical ones: audience geography split, minimum likes plus comments per view, no AI voice or video, a supplied watermark shown the whole clip, an approved caption closer.
-- **Never put audio over the dialogue** if the campaign says so. `clip.py` adds a whoosh at each zoom by default, so pass `--no-sfx`.
-- **Use the supplied watermark file** with `--image-watermark`. Don't recreate it.
-- Check each clip's audience geography before you submit.
+- **Read the rules first, then compare.** Pay per 1,000 views times the views your clips really get (not what you hope for), the smallest number of views that pays, budget left, how many others clip it, how strict the rules are, how good the footage is, the risk of a copyright claim, and the work per clip. If it doesn't pay for your time, drop it.
+- **One broken rule can mean $0.** Typical ones: viewers from the wrong country, too few likes and comments for the views, AI voice or video, footage from another source, a missing watermark or hashtag, a link sent in too late, a post that was edited or deleted.
+- **No added sound allowed?** `clip.py` puts a soft whoosh on every zoom, so use `--no-sfx`, and leave out `--voice`.
+- **Use the watermark file you were given** (`--image-watermark`). Don't make your own version.
+- **Say that it's paid**, at the start of the post's text ("Ad"), and turn on the app's own paid-promotion switch. Content Rewards also wants it at the start of the clip (`--tag "Ad"`).
+- **Send in the link right after posting.** Content Rewards gives you 30 minutes.
 
-## 5. Posting routine
+## 6. Posting
 
-1. Check the clip is Public in your list and save its real link.
-2. Pin a comment that asks an opinion question, and reply to every comment in the first hour.
-3. Post in your target audience's evening. For a US/CA/UK split that's roughly 12pm to 9pm Eastern.
-4. **Pace it: 1 to 2 clips a day**, not the campaign's maximum. Several at once split the feed's small test audience across weaker clips.
-5. Record the clip, caption closer, post time and link in your tracker.
-6. Each platform has its own upload daily limit. A big same-day batch can use it up.
+1. Use the same file on every app. `clip.py` already makes what they all accept (1080x1920, H.264, 48 kHz sound), so there's nothing to convert. Post it separately on each one; don't share a download that has another app's logo on it.
+2. Post in the evening of the people you want to reach. For the US, Canada and the UK together that's about noon to 9pm in New York.
+3. **One or two clips a day.** Several at once share the same small test audience.
+4. Check that the post is public. TikTok can show "under review" for a while: look again later.
+5. Pin a comment with a question, and answer every comment in the first hour.
+6. Write down the clip, the time and the link.
 
-## 6. Weekly review
+If a browser tab froze during an upload, open a new one for the next try.
 
-For every Short, pull views, comments, engaged views, average view duration, traffic sources and top geographies. Compare each clip's hook type against its views and write down what you see. Keep it humble: one clip can get many times the views of siblings made with the same recipe, so much of success is the feed's test-audience lottery. Don't over-tune the edit because of one hit.
+## 7. Once a week
 
-## 7. Risks you must know about
+For every clip, write down views, how many kept watching, average watch time, comments, where the views came from, and countries. Compare the kind of moment and the hook with the views. Stay modest: one clip can get many times the views of others made the same way, so a lot of it is luck. Don't change your whole recipe because of one hit.
 
-- **Reused content.** From October 2026 YouTube began reducing recommendation reach for Shorts that reuse others' footage without original transformation. Captions, hook cards, zooms and watermarks are overlays and may not count. What counts: your own voice, a distinct point of view, reaction or breakdown. Watch for runs of single-digit views.
-- **Content ID** is audio fingerprinting with no fair-use weighing. Background music (stream music, game soundtracks, bar ambience) can trigger a claim. A claim alone isn't a strike; manual takedowns are. Sports and TV are the highest risk.
-- **Don't do these:** impersonate the source creator, clip without permission, or use AI voices where banned.
+## 8. Risks
 
-## 8. Platforms
-
-Build one clip at 1080x1920, then make a compressed copy per platform (48 kHz audio). Don't re-edit per platform unless a campaign demands it.
-
-- **YouTube Shorts:** upload through Studio. Use a fresh browser tab for each upload (a tab that has frozen once can stay broken).
-- **TikTok:** web composer. New posts show "content under review" for a while. Recheck that they went public. Write the caption without the `@` when the brief says to.
-- **Instagram Reels:** if instagram.com is blocked by an ads-consent screen, use Meta Business Suite's Reels composer.
-- Log each platform's own analytics side by side per clip.
+- **Reused content.** Several clips in a row with almost no views can mean the app sees them as copies. Instagram shows it under **Settings > Account Status**. The answer is part 2, not more effects.
+- **Copyright claims.** YouTube's Content ID recognises music and video by itself, and it doesn't care about fair use. Background music in a stream is enough. A claim isn't a strike; a strike comes when an owner has a video removed. Sports, films and TV are the riskiest.
+- **Never** pretend to be the creator, clip without permission, or use AI voices where they aren't allowed.

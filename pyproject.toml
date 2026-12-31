@@ -1,0 +1,18 @@
+# Lets `uv run tools/...` set everything up on its own: the right Python, and these packages in .venv/.
+# requirements.txt lists the same packages for pip (tests/test_docs.py checks they match).
+[project]
+name = "clipping-toolkit"
+version = "2.0"
+requires-python = ">=3.11"
+dependencies = [
+  "faster-whisper>=1.2,<2",
+  "numpy",
+  "yt-dlp[default]",
+  # yt-dlp needs it for YouTube. There is no build for Windows on ARM.
+  "deno>=2.3; sys_platform != 'win32' or platform_machine != 'ARM64'",
+]
+
+[tool.uv]
+package = false
+# Without this, Intel Macs get a version of onnxruntime that was never built for them.
+required-environments = ["sys_platform == 'darwin' and platform_machine == 'x86_64'"]

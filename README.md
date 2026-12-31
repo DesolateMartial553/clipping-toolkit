@@ -1,207 +1,194 @@
 # Clipping Toolkit
 
-Everything needed to turn long videos and streams into short vertical clips (YouTube Shorts, TikTok, Instagram Reels): find the moment, transcribe it, cut it to 9:16 with captions and overlays, and post it. All local, all command line, built on `ffmpeg`.
+Turn long videos and streams into short vertical clips for YouTube Shorts, TikTok and Instagram Reels: download, transcribe, find the moment, cut it to 9:16 with captions, and check it. Free, and everything runs on your own computer (Windows, macOS, Linux). No graphics card needed.
 
-**New to clipping, or no budget for tools?** Read the **[Free Clipping Guide](docs/free-clipping-guide.md)**: free tools, where to post, how to set up OpenCode + `/clipper` step by step, and a free-apps-only path if you can't.
+You can type the commands yourself, or open a free AI assistant in this folder, type `/clipper` and tell it what you want.
 
-**Start here:** [What's in the box](#whats-in-the-box) → [Install](#install) → [The workflow, step by step](#the-workflow-step-by-step). Deeper material is in [`docs/`](docs/).
+**New to clipping, or no money for tools? Read the [Free Clipping Guide](docs/free-clipping-guide.md).** It goes step by step from an empty computer to your first posted clip, and has a route that only uses free apps.
 
----
+## Quick start
 
-## What's in the box
+You need [git](https://git-scm.com), [ffmpeg](https://ffmpeg.org) and [uv](https://docs.astral.sh/uv/). The guide has the [install commands for each system](docs/free-clipping-guide.md#step-1-install-four-things). Then:
 
-| Path | What it is | Needs |
-| --- | --- | --- |
-| [`tools/clip.py`](#clippy-the-main-clip-builder) | The main builder. Takes a time range from a video and renders a finished 1080x1920 Short: blurred-background or cropped layout, word-by-word captions, hook card, punch-in zooms, name card, watermark, end card, loudness normalising. | ffmpeg, Python |
-| [`tools/transcribe.py`](#transcribepy-speech-to-text) | Speech to text on your machine. Makes the word timings that `clip.py` uses for captions, plus a readable transcript you search for moments. | faster-whisper |
-| [`tools/cut.sh`](#cutsh-the-quick-cutter) | A tiny, fast 9:16 cutter with simple burned-in subtitles. For quick tests when you don't need the full treatment. | ffmpeg |
-| [`tools/jumpcut.py`](#jumpcutpy-remove-the-dead-bits) | Stitches the parts you keep (and drops the rest) into one video, and re-times the word file to match. | ffmpeg, Python |
-| [`tools/chatwatch.py`](#chatwatchpy-find-moments-from-live-chat) | Watches live Twitch / YouTube chat and logs hype spikes, so you know where the best moments were without watching the whole stream. | Python only |
-| [`claude-skill/clipper/`](#the-clipper-claude-skill) | A Claude Code skill: a full operating manual (clip selection rules, quality checklist, posting routine, analytics) that Claude loads when you run `/clipper`. | Claude Code |
-| [`install-skill.sh`](install-skill.sh) + [`opencode/`](opencode/commands/clipper.md) | Installs `/clipper` into OpenCode (and Claude Code if present). | bash |
-| [`docs/`](docs/) | Written guides: the **free beginner guide**, the clip-quality playbook and notes from reference videos. | none |
-| [`setup.sh`](setup.sh) | One-time setup script. | bash |
-
-Not included: source footage, finished clips, logins or analytics. Those stay on your own machine.
-
----
-
-## Install
-
-You need four things: `ffmpeg` (with `ffprobe`), `yt-dlp`, Python 3.10+, and `git`.
-
-**Arch / CachyOS**
-```bash
-sudo pacman -S ffmpeg yt-dlp python git
-```
-**Debian / Ubuntu**
-```bash
-sudo apt install ffmpeg python3 python3-venv git
-pip install --user yt-dlp
-```
-**macOS**
-```bash
-brew install ffmpeg yt-dlp python git
-```
-**Windows:** native works: `winget install -e --id Git.Git`, `Python.Python.3.12`, `Gyan.FFmpeg`, `yt-dlp.yt-dlp` (one command each), open a new PowerShell, then `python -m venv .venv`, `.venv\Scripts\pip install -r requirements.txt`, `mkdir raw, clips`, and use `.venv\Scripts\python` wherever this README says `.venv/bin/python`. `cut.sh` is a bash script (use WSL for it, or just use `clip.py`). Captions default to Arial on Windows; change with `--font`. Full walkthrough: [Free Clipping Guide, section 5](docs/free-clipping-guide.md#5-path-a-opencode--clipper).
-
-Then:
 ```bash
 git clone https://github.com/DesolateMartial553/clipping-toolkit.git
 cd clipping-toolkit
-./setup.sh
+uv run tools/doctor.py --test
 ```
-`setup.sh` checks the four programs, builds a Python virtual environment in `.venv/`, and installs the transcriber.
 
-> **Fonts:** captions use *DejaVu Sans* (installed on most Linux systems). Elsewhere, install it or edit the `Fontname` in the style lines near the top of `tools/clip.py`.
-> **Slow computer?** Every command below has a quick preview mode. See `--draft`.
+The first run downloads Python and the other parts into this folder (about 500 MB, once). `doctor.py` then checks everything, tells you how to fix what's missing, and builds a small test clip.
 
----
+Now make a clip:
 
-## The workflow, step by step
-
-Use a folder called `raw/` for sources and `clips/` for results (both are git-ignored).
-
-### 1. Get the source video
-Only use footage you're allowed to clip: a clipping programme's source, written permission from the creator, or Creative Commons.
 ```bash
-yt-dlp -o "raw/%(title)s.%(ext)s" "https://www.youtube.com/watch?v=VIDEO_ID"
+uv run tools/get.py "https://www.youtube.com/watch?v=VIDEO_ID" ep1
+uv run tools/transcribe.py raw/ep1.mp4
+uv run tools/clip.py raw/ep1.mp4 14:18 14:44 clips/ep1-turkey.mp4 --hook "He thought it was Turkey" --draft
 ```
-If you only get low quality, YouTube needs a logged-in session:
+
+Look at the draft, change what you don't like, then run the last line again without `--draft`.
+
+## What's in the box
+
+| | |
+| --- | --- |
+| [`tools/doctor.py`](#doctorpy-check-the-setup) | Checks your setup and says how to fix it. |
+| [`tools/get.py`](#getpy-download) | Downloads a source video into `raw/`, in a format every tool here can use. |
+| [`tools/transcribe.py`](#transcribepy-speech-to-text) | Speech to text, on your computer. Gives you a transcript to search and the word times for captions. |
+| [`tools/clip.py`](#clippy-build-the-clip) | Builds the finished 1080x1920 clip: layout, word-by-word captions, hook, zooms, your voice, watermark, even loudness. |
+| [`tools/jumpcut.py`](#jumpcutpy-cut-out-the-dead-bits) | Joins the good parts of a moment and drops the rest. |
+| [`tools/chatwatch.py`](#chatwatchpy-find-moments-from-live-chat) | Watches a live stream's chat and writes down when it goes wild. |
+| [`tools/cut.sh`](tools/cut.sh) | A plain, fast 9:16 cut with simple subtitles (macOS and Linux). |
+| [`.claude/skills/clipper/`](.claude/skills/clipper/SKILL.md) | The `/clipper` instructions for [AI assistants](#clipper-with-an-ai-assistant). |
+| [`docs/`](docs/) | The [beginner guide](docs/free-clipping-guide.md), the [clip playbook](docs/clip-playbook.md) (choosing moments, quality checklist, posting) and [notes on what works in other people's clips](docs/reference-video-learnings.md). |
+
+Your footage (`raw/`), clips (`clips/`) and notes (`notes/`) stay on your computer. Git ignores those folders.
+
+## The tools
+
+Every tool explains itself with `--help`. Times can be written as `858.5`, `14:18.5` or `0:14:18.5`, and always count from the start of the video you give it. All commands here are one line, so they work the same in PowerShell, macOS and Linux.
+
+**Text with a `$` in it needs single quotes**, for example `--hook 'He lost $500'`. In double quotes the terminal removes the `$500`.
+
+### doctor.py: check the setup
+
 ```bash
-yt-dlp --extractor-args "youtube:player_client=tv_embedded" --cookies-from-browser chrome -o "raw/%(title)s.%(ext)s" URL
+uv run tools/doctor.py --test
 ```
 
-### 2. (Live streams) find the moments automatically
+Run it first, and again whenever something stops working. `--test` also builds a 4-second clip.
+
+### get.py: download
+
 ```bash
-python3 tools/chatwatch.py twitch:CHANNEL youtube:@HANDLE
+uv run tools/get.py "URL" ep1
 ```
-Leave it running during the stream. It writes a list of hype spikes to `notes/moments/`, each with a "start clipping from" time. See [chatwatch.py](#chatwatchpy-find-moments-from-live-chat).
 
-### 3. Transcribe
-```bash
-.venv/bin/python tools/transcribe.py raw/video.mp4
-```
-This makes three files next to the video: `video.segments.txt` (read this and search it for quotes), `video.words.json` (word timings, used for captions) and `video.srt`.
-
-On a weak CPU, transcribe long videos in small windows rather than all at once. A whole file can run out of memory.
-
-### 4. Choose the moment
-Open the `.segments.txt`, find the beat, and note the start and end in seconds. Before you cut, check it passes the **selection filter** in [`docs/clip-playbook.md`](docs/clip-playbook.md): the clip needs an argument, a take or number, an admission, or a wrong guess with a payoff. Explainers and story-telling flop.
-
-### 5. Preview, then render
-Preview first (quarter size, a few seconds to render):
-```bash
-.venv/bin/python tools/clip.py raw/video.mp4 858 884 clips/test.mp4 \
-  --words raw/video.words.json --hook "He thought it was Turkey" --draft
-```
-When timing and text look right, drop `--draft` for the real 1080x1920 render. Full option list: [clip.py](#clippy-the-main-clip-builder).
-
-### 6. Check, post, review
-Run the quality checklist in the playbook, post at the right time, and look at the numbers weekly. All of it is in [`docs/clip-playbook.md`](docs/clip-playbook.md).
-
----
-
-## The tools in detail
-
-### clip.py: the main clip builder
-```bash
-.venv/bin/python tools/clip.py INPUT START END OUTPUT [options]
-```
-`START` and `END` are seconds in the **source** video (e.g. `858 884`). The output is always 1080x1920 at 30 fps.
-
-What it does for you:
-- **Layout:** if the source is wide (16:9) it puts the full frame over a blurred copy of itself, so nothing is lost. If it's already tall it fills the frame. Force one with `--layout blur` or `--layout crop`. Crop can chop off game HUDs and face cams, so check.
-- **Captions:** big word-by-word captions, three words at a time, with the spoken word highlighted in yellow. Needs `--words` from `transcribe.py`.
-- **Punch-in zoom:** a gentle zoom every few seconds (with a whoosh sound) so the picture is never static.
+Saves `raw/ep1.mp4`, up to 1080p. It works with YouTube, Twitch recordings and [many other sites](https://github.com/yt-dlp/yt-dlp/blob/master/supportedsites.md).
 
 | Option | What it does |
 | --- | --- |
-| `--words FILE` | Word timings from `transcribe.py`. Required unless you pass `--no-captions`. |
-| `--hook "TEXT"` | Big card over the first ~2 seconds. `--hook-dur` changes the length. |
-| `--tag "TEXT"` | Small creator/context label, top-left, first 2.5s ("STREAMER x GUEST"). |
-| `--watermark "TEXT"` | Faint channel handle, bottom-right, the whole clip. |
-| `--image-watermark PATH` | Overlay a supplied PNG untouched (when a campaign gives you its own watermark). Also `--image-watermark-pos "x,y"` and `--image-watermark-scale`. |
-| `--namecard "TIME:TEXT"` | Title card at a source time, for a reveal ("858.5:PARIS, FRANCE"). |
-| `--cta "TEXT"` | End card over the last 2.5s. A question beats "follow for more". |
-| `--emphasize T0,T1` | Make the caption word in that source-time window bigger (the payoff word). |
-| `--zoom-at T1,T2,...` | Put the zoom (and whoosh) on the real hype beats instead of a fixed timer. |
-| `--zoom-period N` / `--no-zoom` | Seconds between zooms (default 6) / turn zooms off. |
-| `--no-sfx` | No whoosh sounds. **Use this for any campaign that bans audio over dialogue.** |
-| `--loudnorm` | Normalise loudness toward -14 LUFS. |
-| `--layout auto/blur/crop` | See above. |
-| `--font NAME` | Caption font (default DejaVu Sans; Arial on Windows; also the `CLIP_FONT` env var). |
-| `--no-captions` | Skip captions (only for non-campaign clips). |
-| `--draft` | Quarter-size fast preview. Not for posting. |
-
-A fully dressed example:
-```bash
-.venv/bin/python tools/clip.py raw/ep12.mp4 858 884 clips/ep12-a.mp4 \
-  --words raw/ep12.words.json --hook "He thought Italy... it's France" \
-  --tag "STREAMER x GUEST" --watermark "@YourChannel" \
-  --namecard "871.5:PARIS, FRANCE" --emphasize 870,872 \
-  --zoom-at 871.5 --loudnorm --no-sfx --cta "Who's right? Comment"
-```
+| `--section 1:10:00-1:40:00` | Only that part. The new file's times start at 0 again. |
+| `--audio` | Only the sound, as `raw/ep1.m4a`. Quick way to transcribe a very long stream before you download any picture. |
+| `--cookies firefox` | Uses the login from that browser, for a video that needs one. Sites can limit or ban an account that downloads a lot, so use it only when you must. On Windows it works with Firefox but usually not with Chrome or Edge. |
 
 ### transcribe.py: speech to text
-```bash
-.venv/bin/python tools/transcribe.py FILE [model]
-```
-Uses faster-whisper on the CPU. The default model is `base.en` (fast, English only). Pass `small.en` or `medium.en` for better accuracy at the cost of speed. It decodes audio with ffmpeg itself, so it works on any video ffmpeg can open.
 
-### cut.sh: the quick cutter
 ```bash
-tools/cut.sh INPUT START END OUTPUT [subs.srt]
+uv run tools/transcribe.py raw/ep1.mp4
 ```
-Centre-crops to 9:16, adds optional plain subtitles from an `.srt`. No word highlighting, no layouts. Good for checking a moment fast; use `clip.py` for anything you'll post.
 
-### jumpcut.py: remove the dead bits
+Writes three files next to the video: `ep1.segments.txt` (the transcript with times: read or search this one), `ep1.words.json` (the time of every word, for the captions) and `ep1.srt` (ordinary subtitles). On a cheap two-core laptop an hour of video takes about 17 minutes. Long videos are done in pieces and saved along the way, so they don't fill the memory.
+
+| Option | What it does |
+| --- | --- |
+| `--from 14:00 --to 19:00` | Only that part. It is added to the same three files, in the full video's time. |
+| `small.en` (after the file name) | A more accurate model, about 3 times slower. `tiny.en` is the fastest, `base.en` the normal one, `medium.en` the slowest. |
+| `--lang es` | For speech that isn't English. |
+
+### clip.py: build the clip
+
 ```bash
-.venv/bin/python tools/jumpcut.py IN.mp4 IN.words.json OUT.mp4 "10-14.5,16-22,25-31"
+uv run tools/clip.py INPUT START END OUTPUT [options]
 ```
-Keeps the listed second-ranges, joins them, and writes `OUT.mp4` plus `OUT.words.json` with the word timings shifted to the new timeline. Then feed `OUT.mp4` and `OUT.words.json` to `clip.py`. Use it to cut pauses and chat-reading out of the middle of a clip.
+
+A wide video is shown whole, over a blurred copy of itself. A tall one fills the frame. The captions come from the `.words.json` that `transcribe.py` made; you don't have to name it. Text stays out of the areas where the apps put their own buttons.
+
+| Option | What it does |
+| --- | --- |
+| `--draft` | Quick quarter-size preview. Never post this one. |
+| `--hook "TEXT"` | Big card over the first 2.2 seconds. `--hook-dur 3` changes how long, and `\n` starts a new line. |
+| `--tag "TEXT"` | Small label at the top left for the first 2.5 seconds: who or what this is. |
+| `--namecard "14:31.5:PARIS, FRANCE"` | Card at a reveal. The time, a colon, then the text. |
+| `--emphasize 14:31,14:32` | Makes the caption words spoken between these times bigger. |
+| `--cta "TEXT"` | End card over the last 2.5 seconds. |
+| `--watermark "@you"` | Your handle, faint, under the captions, for the whole clip. |
+| `--voice FILE` | Your own recorded comment, from the start of the clip. The clip gets quieter while you speak. |
+| `--zoom-at 14:22,14:31.5` | Punches in at these moments. Without it there's a gentle zoom every 6 seconds; `--zoom-period 4` changes that, `--no-zoom` turns it off. |
+| `--no-sfx` | No whoosh sound on the zooms. **Use this when a campaign doesn't allow added sound.** |
+| `--loudnorm` | Evens the loudness out to -14 LUFS, about what the apps play at. |
+| `--layout blur` or `--layout crop` | Whole picture over a blurred copy, or fill the frame. Crop can cut off game HUDs and face cams, so look first. |
+| `--image-watermark FILE` | A picture shown for the whole clip, for campaigns that give you a watermark file. Works with transparent PNGs and with logos on solid black. `--image-watermark-pos center,900` moves it, `--image-watermark-scale 0.55` sizes it. |
+| `--words FILE`, `--no-captions` | Another word file, or no captions at all. |
+| `--font NAME` | Another font. The default is Arial on Windows and macOS, DejaVu Sans on Linux. The `CLIP_FONT` variable sets it for good. |
+
+All of it together:
+
+```bash
+uv run tools/clip.py raw/ep12.mp4 14:18 14:44 clips/ep12-paris.mp4 --hook "He was sure it was Italy" --tag "STREAMER x GUEST" --watermark "@YourChannel" --zoom-at 14:31.5 --namecard "14:31.5:PARIS, FRANCE" --emphasize 14:31,14:32 --cta "Would you have got it?" --loudnorm
+```
+
+### jumpcut.py: cut out the dead bits
+
+```bash
+uv run tools/jumpcut.py raw/ep1.mp4 raw/ep1.words.json raw/ep1-tight.mp4 "14:18-14:22.5,14:26-14:33"
+```
+
+Lists the parts to **keep**, in the order they should play. It writes the joined video and a word file to match, then prints the `clip.py` command to use next (times start at 0 again).
 
 ### chatwatch.py: find moments from live chat
+
 ```bash
-python3 tools/chatwatch.py twitch:somestreamer youtube:@SomeStreamer --ratio 5 --hours 4
+uv run tools/chatwatch.py twitch:somestreamer --uptime 1:32:00
 ```
-Counts chat messages per second and compares each second with the channel's own recent baseline, so a huge chat and a small one are judged fairly. Hype words (KEKW, LUL, "clip it", W, ...) count extra. When a burst crosses `--ratio` times the baseline it logs a moment and suggests starting the clip ~25s earlier, because chat reacts 5 to 15 seconds late.
 
-- **Twitch:** works with no login.
-- **YouTube live:** needs a free YouTube Data API key. Put it in the `YT_API_KEY` environment variable or in `~/.config/chatwatch/yt_api_key`. The key is never printed or logged.
-- **Kick:** currently broken (the key is rejected).
-- Output goes to `notes/moments/`. Times are UTC, so map them to the VOD using its start time.
+Leave it running while the stream is live. It writes a list to `notes/moments/`, each with the time to start clipping from. `--uptime` is how long the stream has been live when you start (Twitch shows it under the player); with it you also get the times in the recording.
 
-### The `/clipper` Claude skill
-`claude-skill/clipper/SKILL.md` is the full playbook as a Claude Code skill. With it installed, typing `/clipper` makes Claude act as a clip-channel assistant: it reads your tracker, applies the selection filter and quality bar, drives the tools above, and follows the posting and analytics routines.
+| Option | What it does |
+| --- | --- |
+| `--ratio 4` | How many times the usual chat level counts as a moment. On two busy streams 2.5 (the default) found 10 to 14 an hour, 4 found 4 to 6, 5 found 3 to 4. |
+| `--hours 4` | Stops by itself after 4 hours. |
+| `--out FOLDER` | Writes the lists somewhere else. |
+| `--yt-interval 45` | Seconds between checks of a YouTube chat. |
 
-Install (OpenCode, plus Claude Code if you have it):
+Twitch works without a login. YouTube (`youtube:@Handle`) needs a free API key; run it once and it tells you how to get one. Kick refuses the connection at the moment.
+
+## /clipper with an AI assistant
+
+Start [OpenCode](https://opencode.ai) (free, has free models) or [Claude Code](https://claude.com/claude-code) **in this folder** and type `/clipper`. There is nothing to install: both find the instructions here by themselves.
+
 ```bash
-./install-skill.sh
+cd clipping-toolkit
+opencode
 ```
-Windows PowerShell and what to do next are in the [guide, section 5.6](docs/free-clipping-guide.md#56-install-clipper). Then start your assistant **from the toolkit folder** (`cd clipping-toolkit && opencode`) and type `/clipper`. [OpenCode](https://opencode.ai) is free and has free models that need no key.
-It's written to be generic: it expects a `progress.md` tracker file in your project (it creates one if missing). Edit the brand name, handle and platform list at the top to match your own accounts.
 
----
+It downloads, transcribes, suggests moments, builds clips and writes titles, and keeps track of everything in `notes/progress.md`. Put your channel name and handles in that file (or just tell it) and it will use them. It never presses Publish for you.
 
-## Docs
+In OpenCode, [`opencode.json`](opencode.json) lets it run these tools and write in `notes/` freely. For anything else on your computer it has to ask you first.
 
-- [`docs/free-clipping-guide.md`](docs/free-clipping-guide.md): beginner guide on a zero budget (free tools, platforms, two paths, first week).
-- [`docs/clip-playbook.md`](docs/clip-playbook.md): how to choose moments, write hooks, the quality checklist, posting routine, and the copyright and originality risks.
-- [`docs/reference-video-learnings.md`](docs/reference-video-learnings.md): what worked in successful reference videos, and what to build next.
+## Updating
+
+```bash
+git pull
+uv sync --upgrade
+```
+
+Do this when downloads stop working: sites change often, and the downloader has to keep up.
+
+## If something goes wrong
+
+Run `uv run tools/doctor.py --test` first. Other things that happen:
+
+| Problem | Fix |
+| --- | --- |
+| `uv`, `git` or `ffmpeg` "not found" right after installing | Close the terminal and open a new one. |
+| `no word timings for ep1.mp4` | Run `uv run tools/transcribe.py raw/ep1.mp4` first. |
+| `ep1.words.json has no words between ...` | You transcribed another part. Do this part too, with `--from` and `--to`. |
+| Part of your text is missing | It had a `$` in double quotes. Use single quotes. |
+| Emoji come out as outlines or empty boxes | Caption fonts have no colour emoji. Put emoji in the post's text instead. |
+| The captions have wrong words | Use a better model: `uv run tools/transcribe.py raw/ep1.mp4 small.en --from 14:00 --to 15:00`. Or correct the word in the `.words.json` file. |
+| A download fails, or is only 360p | `uv sync --upgrade-package yt-dlp`, then try again. |
+
+**Without uv:** `./setup.sh` does the same with your own Python (3.11 or newer). Then write `.venv/bin/python` wherever this page says `uv run`.
+
+## Use it responsibly
+
+Only clip footage you have permission to use. Copyright systems can claim clips for background music alone, and sports, films and TV are the riskiest. A campaign's own rules always come before any default here. Say so when a clip is paid for.
 
 ## Related
 
-[`youtube-agent-skill`](https://github.com/Jakeschincariol/youtube-agent-skill) by Jake Schincariol (MIT): eleven Claude skills for scripts, titles, retention and Shorts planning. It works well alongside this toolkit but isn't copied here. Install it from its own page.
+[`youtube-agent-skill`](https://github.com/Jakeschincariol/youtube-agent-skill) by Jake Schincariol (MIT): eleven Claude skills for scripts, titles, retention and Shorts planning. It goes well with this toolkit and isn't copied here.
 
-## Troubleshooting
+## Changing the tools
 
-- **`ffmpeg: command not found`:** install ffmpeg (see Install) and open a new terminal.
-- **Transcription crashes or the computer freezes:** the file is too long for your memory. Cut the source into ~5 minute pieces with `ffmpeg -ss START -t 300 -i in.mp4 -c copy part.mp4` and transcribe each.
-- **Emoji in text appear as empty boxes:** DejaVu can't draw them. Leave emoji out of burned-in text.
-- **Image watermark shows nowhere in a `--draft`:** pass `--image-watermark-pos` as plain pixel numbers for the 1080x1920 canvas; the script scales them.
-- **YouTube downloads are only 360p:** use the `--cookies-from-browser` line in step 1.
-
-## Use responsibly
-
-Only clip footage you have permission to use. Audio fingerprinting (Content ID) can claim clips with background music, and sports and TV are the highest risk. Follow each campaign's own rules over any default here.
+`uv run python -m unittest discover tests` runs the tests. GitHub runs them on Windows, macOS and Linux for every change, along with the guide's own install commands.
