@@ -57,6 +57,8 @@ def main():
         if end <= start:
             die("--section: END has to be later than START")
         cmd += ["--download-sections", f"*{start}-{end}", "--force-keyframes-at-cuts"]
+        if not a.audio:  # an exact cut has to be encoded again. ffmpeg's own settings for that are slow
+            cmd += ["--downloader-args", "ffmpeg_o:-preset veryfast -crf 18"]
     if a.cookies:
         cmd += ["--cookies-from-browser", a.cookies]
     failed = run([*cmd, "--", a.url]).returncode

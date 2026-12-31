@@ -24,12 +24,12 @@ Help the user turn long videos and streams into short vertical clips, post them 
 
 ## From video to finished clip
 
-Run every command from the toolkit folder, on one line. If `uv` isn't installed, write `.venv/bin/python` where it says `uv run`. When a command fails, read its message: it says what to do. `uv run tools/doctor.py --test` checks the whole setup.
+Run every command from the toolkit folder, on one line. If `uv` isn't installed, write `.venv/bin/python` where it says `uv run`. Downloading, transcribing and building a final can take minutes, so run those in the background and wait for them. When a command fails, read its message: it says what to do. `uv run tools/doctor.py --test` checks the whole setup.
 
 Times are `14:18.5`, `1:02:10` or seconds, counted from the start of the file you give. Put text with a dollar sign in single quotes, not double ones: in double quotes the terminal removes the amount.
 
 1. **Download.** `uv run tools/get.py "URL" ep1` writes `raw/ep1.mp4`. A file the user already has goes into `raw/`.
-2. **Transcribe.** `uv run tools/transcribe.py raw/ep1.mp4` writes `raw/ep1.segments.txt` (the transcript with times) and `raw/ep1.words.json` (for the captions). An hour of video takes 5 to 20 minutes, so say that first. Let it run in the background and don't start it twice. If it gets stopped, carry on with `--from` and the last time it printed.
+2. **Transcribe.** `uv run tools/transcribe.py raw/ep1.mp4` writes `raw/ep1.segments.txt` (the transcript with times) and `raw/ep1.words.json` (for the captions). An hour of video takes 5 to 20 minutes, so say that first, and don't start it twice. If it gets stopped, carry on with `--from` and the last time it printed.
 3. **Choose moments.** Read all of `raw/ep1.segments.txt`, in parts if it's long. Give each moment a start, an end, the exact words and a hook. Then let the user pick.
 4. **Draft.** `uv run tools/clip.py raw/ep1.mp4 14:18 14:44 clips/ep1-paris.mp4 --hook "He was sure it was Italy" --draft`. Check it yourself first, if you can open pictures: `uv run tools/look.py clips/ep1-paris.mp4` makes `clips/ep1-paris.look.jpg`, one page with eight pictures. Read the text on them and see that nothing is cut off. Then ask the user to watch it.
 5. **Final.** The same command without `--draft`, with the options it needs. Never post a draft.

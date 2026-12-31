@@ -22,6 +22,7 @@ from common import ffmpeg, load_words, probe
 SPEECH = "https://github.com/openai/whisper/raw/v20250625/tests/jfk.flac"
 WORDS = "ask not what your country can do for you ask what you can do for your country"
 RAW = ROOT / "raw" / "end-to-end-test.mp4"
+PART = RAW.with_name("end-to-end-part.mp4")
 
 
 class Quiet(http.server.SimpleHTTPRequestHandler):
@@ -50,11 +51,14 @@ def main():
         length = probe(speech)["duration"] + 2
         subprocess.run([*ff, "-f", "lavfi", "-i", f"testsrc2=s=1280x720:r=30:d={length}", "-i", speech, "-af", "adelay=1000:all=1,apad",
                         "-t", str(length), "-c:v", "libx264", "-preset", "ultrafast", "-pix_fmt", "yuv420p", "-c:a", "aac",
-                        tmp / "source.mp4"], check=True)
+                        "-movflags", "+faststart", tmp / "source.mp4"], check=True)
         site = Site(("127.0.0.1", 0), functools.partial(Quiet, directory=tmp))
         threading.Thread(target=site.serve_forever, daemon=True).start()
         try:
-            tool("get", f"http://127.0.0.1:{site.server_port}/source.mp4", RAW.stem)
+            url = f"http://127.0.0.1:{site.server_port}/source.mp4"
+            tool("get", url, PART.stem, "--section", "0:02-0:06.5")
+            assert abs(probe(PART)["duration"] - 4.5) < 0.1, probe(PART)
+            tool("get", url, RAW.stem)
             tool("transcribe", RAW)
             text = RAW.with_suffix(".segments.txt").read_text(encoding="utf-8")
             print(text)
@@ -73,6 +77,7 @@ def main():
             site.shutdown()
             for ending in (".mp4", ".srt", ".segments.txt", ".words.json"):
                 RAW.with_suffix(ending).unlink(missing_ok=True)
+            PART.unlink(missing_ok=True)
     print(f"\nall good. Pictures of the clip are in {pictures}")
 
 

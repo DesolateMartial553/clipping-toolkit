@@ -69,7 +69,7 @@ Saves `raw/ep1.mp4`, up to 1080p. It works with YouTube, Twitch recordings and [
 
 | Option | What it does |
 | --- | --- |
-| `--section 1:10:00-1:40:00` | Only that part. The new file's times start at 0 again. |
+| `--section 1:10:00-1:40:00` | Only that part. The new file's times start at 0 again. Cutting it out exactly takes time: about twice the length of the part on a slow laptop. |
 | `--audio` | Only the sound, as `raw/ep1.m4a`. Quick way to transcribe a very long stream before you download any picture. |
 | `--cookies firefox` | Uses the login from that browser, for a video that needs one. Sites can limit or ban an account that downloads a lot, so use it only when you must. On Windows it works with Firefox but usually not with Chrome or Edge. |
 
