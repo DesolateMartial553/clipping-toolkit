@@ -315,7 +315,7 @@ The steps are the same in every app:
 
 | Where | Posts on | Good to know |
 | --- | --- | --- |
-| **[Content Rewards](https://contentrewards.com)** (used to be part of Whop, which still handles the payments) | YouTube, TikTok, Instagram; each campaign chooses | 18+, no exceptions. **Send in your link within 30 minutes of posting.** One campaign per post. Takes 10% on most campaigns. Pays out from $10, after an ID check. |
+| **[Content Rewards](https://contentrewards.com)** (used to be part of Whop, which still handles the payments) | YouTube, TikTok, Instagram; each campaign chooses | 18+, no exceptions. **Send in your link within 30 minutes of posting.** One campaign per post. Takes 10% on most campaigns. An approved clip pays about every 10 days, usually for 30 days. You can withdraw from $10, after an ID check. |
 | **[Klippify](https://klippify.com)** | TikTok and Instagram only | From 13 with a guardian's consent. Pays out from $20. |
 | **[Vyro](https://vyro.com)** | Each campaign chooses | Other sites say most campaigns need about 5,000 views on a clip before it pays. That's a lot for a new account. |
 
@@ -323,7 +323,7 @@ There are others, such as Clipping.io, Promote.fun and Vues. They weren't checke
 
 **How to choose one.** Take the pay per 1,000 views, and multiply it by the views your clips really get. A $3 campaign that needs 10,000 views pays you nothing if your clips get 800. Then look at:
 
-- the smallest number of views that pays
+- the smallest number of views that pays, and the most one clip can earn
 - how much of the budget is left
 - how many people already clip it
 - whether there's plenty of good footage
@@ -442,7 +442,7 @@ Then keep going until you have 20 clips. Only after that can you tell whether it
 - Instagram: [rewarding original creators](https://creators.instagram.com/blog/rewarding-original-creators-on-instagram), [original content guidelines](https://creators.instagram.com/original-content-guidelines)
 - TikTok: [Creator Rewards](https://support.tiktok.com/en/business-and-creator/creator-rewards-program/creator-rewards-program), [paid content](https://ads.tiktok.com/resources/help/article/how-to-turn-on-the-commercial-content-disclosure-setting-in-tiktok)
 
-**Campaign sites:** [Content Rewards FAQ](https://contentrewards.com/faq) and [terms](https://contentrewards.com/terms), [Klippify terms](https://app.klippify.com/terms-of-service)
+**Campaign sites:** [Content Rewards FAQ](https://contentrewards.com/faqs) and [terms](https://contentrewards.com/terms), [Klippify terms](https://app.klippify.com/terms-of-service)
 
 **Apps:** [Edits](https://creators.instagram.com/blog/edits-video-creation-app), [Clipchamp plans](https://support.microsoft.com/en-us/clipchamp/what-are-the-clipchamp-paid-plans-and-how-do-they-work), [Shotcut speech to text](https://forum.shotcut.org/t/subtitles-speech-to-text/46306), [YouTube Create](https://support.google.com/youtube/answer/13952912), [OpusClip prices](https://www.opus.pro/pricing), [Vizard prices](https://vizard.ai/pricing), [OpenCode's free models](https://opencode.ai/docs/zen), [yt-dlp on using your account](https://github.com/yt-dlp/yt-dlp/wiki/Extractors)
 
