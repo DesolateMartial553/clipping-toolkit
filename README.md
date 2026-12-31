@@ -2,6 +2,8 @@
 
 Everything needed to turn long videos and streams into short vertical clips (YouTube Shorts, TikTok, Instagram Reels): find the moment, transcribe it, cut it to 9:16 with captions and overlays, and post it. All local, all command line, built on `ffmpeg`.
 
+**New to clipping, or no budget for tools?** Read the **[Free Clipping Guide](docs/free-clipping-guide.md)**: free tools, where to post, how to set up OpenCode + `/clipper` step by step, and a free-apps-only path if you can't.
+
 **Start here:** [What's in the box](#whats-in-the-box) → [Install](#install) → [The workflow, step by step](#the-workflow-step-by-step). Deeper material is in [`docs/`](docs/).
 
 ---
@@ -16,7 +18,8 @@ Everything needed to turn long videos and streams into short vertical clips (You
 | [`tools/jumpcut.py`](#jumpcutpy-remove-the-dead-bits) | Stitches the parts you keep (and drops the rest) into one video, and re-times the word file to match. | ffmpeg, Python |
 | [`tools/chatwatch.py`](#chatwatchpy-find-moments-from-live-chat) | Watches live Twitch / YouTube chat and logs hype spikes, so you know where the best moments were without watching the whole stream. | Python only |
 | [`claude-skill/clipper/`](#the-clipper-claude-skill) | A Claude Code skill: a full operating manual (clip selection rules, quality checklist, posting routine, analytics) that Claude loads when you run `/clipper`. | Claude Code |
-| [`docs/`](docs/) | Written guides: the clip-quality playbook and notes from reference videos. | none |
+| [`install-skill.sh`](install-skill.sh) + [`opencode/`](opencode/commands/clipper.md) | Installs `/clipper` into OpenCode (and Claude Code if present). | bash |
+| [`docs/`](docs/) | Written guides: the **free beginner guide**, the clip-quality playbook and notes from reference videos. | none |
 | [`setup.sh`](setup.sh) | One-time setup script. | bash |
 
 Not included: source footage, finished clips, logins or analytics. Those stay on your own machine.
@@ -40,7 +43,7 @@ pip install --user yt-dlp
 ```bash
 brew install ffmpeg yt-dlp python git
 ```
-**Windows:** easiest through WSL (Ubuntu), then follow the Debian steps. The tools are plain Python and ffmpeg, so native Windows also works if `ffmpeg` is on your PATH, except `cut.sh` (a bash script).
+**Windows:** native works: `winget install -e --id Git.Git`, `Python.Python.3.12`, `Gyan.FFmpeg`, `yt-dlp.yt-dlp` (one command each), open a new PowerShell, then `python -m venv .venv`, `.venv\Scripts\pip install -r requirements.txt`, `mkdir raw, clips`, and use `.venv\Scripts\python` wherever this README says `.venv/bin/python`. `cut.sh` is a bash script (use WSL for it, or just use `clip.py`). Captions default to Arial on Windows; change with `--font`. Full walkthrough: [Free Clipping Guide, section 5](docs/free-clipping-guide.md#5-path-a-opencode--clipper).
 
 Then:
 ```bash
@@ -127,6 +130,7 @@ What it does for you:
 | `--no-sfx` | No whoosh sounds. **Use this for any campaign that bans audio over dialogue.** |
 | `--loudnorm` | Normalise loudness toward -14 LUFS. |
 | `--layout auto/blur/crop` | See above. |
+| `--font NAME` | Caption font (default DejaVu Sans; Arial on Windows; also the `CLIP_FONT` env var). |
 | `--no-captions` | Skip captions (only for non-campaign clips). |
 | `--draft` | Quarter-size fast preview. Not for posting. |
 
@@ -171,17 +175,18 @@ Counts chat messages per second and compares each second with the channel's own 
 ### The `/clipper` Claude skill
 `claude-skill/clipper/SKILL.md` is the full playbook as a Claude Code skill. With it installed, typing `/clipper` makes Claude act as a clip-channel assistant: it reads your tracker, applies the selection filter and quality bar, drives the tools above, and follows the posting and analytics routines.
 
-Install:
+Install (OpenCode, plus Claude Code if you have it):
 ```bash
-mkdir -p ~/.claude/skills/clipper
-cp claude-skill/clipper/SKILL.md ~/.claude/skills/clipper/
+./install-skill.sh
 ```
+Windows PowerShell and what to do next are in the [guide, section 5.6](docs/free-clipping-guide.md#56-install-clipper). Then start your assistant **from the toolkit folder** (`cd clipping-toolkit && opencode`) and type `/clipper`. [OpenCode](https://opencode.ai) is free and has free models that need no key.
 It's written to be generic: it expects a `progress.md` tracker file in your project (it creates one if missing). Edit the brand name, handle and platform list at the top to match your own accounts.
 
 ---
 
 ## Docs
 
+- [`docs/free-clipping-guide.md`](docs/free-clipping-guide.md): beginner guide on a zero budget (free tools, platforms, two paths, first week).
 - [`docs/clip-playbook.md`](docs/clip-playbook.md): how to choose moments, write hooks, the quality checklist, posting routine, and the copyright and originality risks.
 - [`docs/reference-video-learnings.md`](docs/reference-video-learnings.md): what worked in successful reference videos, and what to build next.
 

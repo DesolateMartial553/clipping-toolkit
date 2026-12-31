@@ -5,7 +5,7 @@ Usage: .venv/bin/python tools/clip.py INPUT START END OUTPUT [--words X.words.js
          [--layout auto|blur|crop] [--zoom-period 6] [--no-zoom] [--no-sfx] [--draft]
          [--zoom-at T1,T2,...] [--loudnorm] [--tag "TEXT"] [--watermark "TEXT"]
          [--namecard "TIME:TEXT"] [--cta "TEXT"] [--emphasize T0,T1]
-         [--image-watermark PATH] [--image-watermark-pos "x,y"] [--image-watermark-scale 0.55]
+         [--font NAME] [--image-watermark PATH] [--image-watermark-pos "x,y"] [--image-watermark-scale 0.55]
 START/END/TIME/Tn are seconds in the source. --words comes from tools/transcribe.py.
 
 Checklist flags (see ~/.claude/skills/clipper/SKILL.md "Clip quality bar"):
@@ -26,7 +26,7 @@ Checklist flags (see ~/.claude/skills/clipper/SKILL.md "Clip quality bar"):
 checks on slow or GPU-less machines. Not for posting — always do the final render
 without --draft once the cut is approved.
 """
-import argparse, json, subprocess, tempfile, textwrap
+import argparse, json, os, subprocess, sys, tempfile, textwrap
 from pathlib import Path
 
 ap = argparse.ArgumentParser()
@@ -47,6 +47,8 @@ ap.add_argument("--emphasize", help="absolute source time window T0,T1 — capti
 ap.add_argument("--image-watermark", help="PATH to a transparent PNG/AVIF overlaid untouched for the whole clip")
 ap.add_argument("--image-watermark-pos", help='"x,y" top-left in canvas px; default centers horizontally, mid-frame vertically')
 ap.add_argument("--image-watermark-scale", type=float, default=0.55, help="watermark width as a fraction of canvas width")
+ap.add_argument("--font", default=os.environ.get("CLIP_FONT") or ("Arial" if sys.platform == "win32" else "DejaVu Sans"),
+                help="caption font name (default: Arial on Windows, DejaVu Sans elsewhere; env CLIP_FONT also works)")
 ap.add_argument("--no-captions", action="store_true", help="skip burned-in captions (only for non-campaign builds)")
 a = ap.parse_args()
 if not a.words and not a.no_captions:
@@ -81,12 +83,12 @@ if a.emphasize:
 ass = ["[Script Info]", "ScriptType: v4.00+", f"PlayResX: {CW}", f"PlayResY: {CH}", "WrapStyle: 2", "",
        "[V4+ Styles]",
        "Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding",
-       f"Style: Cap,DejaVu Sans,{sc(86)},&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,1,0,0,0,100,100,0,0,1,{sc(7)},{sc(2)},5,{sc(40)},{sc(40)},0,1",
-       f"Style: Hook,DejaVu Sans,{sc(72)},&H00FFFFFF,&H00FFFFFF,&H90000000,&H00000000,1,0,0,0,100,100,0,0,3,{sc(18)},0,8,{sc(60)},{sc(60)},{sc(230)},1",
-       f"Style: Tag,DejaVu Sans,{sc(38)},&H00FFFFFF,&H00FFFFFF,&H00000000,&H90000000,1,0,0,0,100,100,0,0,3,{sc(10)},0,7,{sc(40)},{sc(40)},{sc(40)},1",
-       f"Style: Watermark,DejaVu Sans,{sc(34)},&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,1,0,0,0,100,100,0,0,1,{sc(4)},0,3,{sc(30)},{sc(40)},{sc(40)},1",
-       f"Style: NameCard,DejaVu Sans,{sc(66)},&H00FFFFFF,&H00FFFFFF,&H90000000,&H00000000,1,0,0,0,100,100,0,0,3,{sc(16)},0,5,{sc(60)},{sc(60)},0,1",
-       f"Style: CTA,DejaVu Sans,{sc(56)},&H00FFFFFF,&H00FFFFFF,&H90000000,&H00000000,1,0,0,0,100,100,0,0,3,{sc(14)},0,8,{sc(60)},{sc(60)},{sc(260)},1",
+       f"Style: Cap,{a.font},{sc(86)},&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,1,0,0,0,100,100,0,0,1,{sc(7)},{sc(2)},5,{sc(40)},{sc(40)},0,1",
+       f"Style: Hook,{a.font},{sc(72)},&H00FFFFFF,&H00FFFFFF,&H90000000,&H00000000,1,0,0,0,100,100,0,0,3,{sc(18)},0,8,{sc(60)},{sc(60)},{sc(230)},1",
+       f"Style: Tag,{a.font},{sc(38)},&H00FFFFFF,&H00FFFFFF,&H00000000,&H90000000,1,0,0,0,100,100,0,0,3,{sc(10)},0,7,{sc(40)},{sc(40)},{sc(40)},1",
+       f"Style: Watermark,{a.font},{sc(34)},&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,1,0,0,0,100,100,0,0,1,{sc(4)},0,3,{sc(30)},{sc(40)},{sc(40)},1",
+       f"Style: NameCard,{a.font},{sc(66)},&H00FFFFFF,&H00FFFFFF,&H90000000,&H00000000,1,0,0,0,100,100,0,0,3,{sc(16)},0,5,{sc(60)},{sc(60)},0,1",
+       f"Style: CTA,{a.font},{sc(56)},&H00FFFFFF,&H00FFFFFF,&H90000000,&H00000000,1,0,0,0,100,100,0,0,3,{sc(14)},0,8,{sc(60)},{sc(60)},{sc(260)},1",
        "", "[Events]", "Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text"]
 if a.hook:
     hook = "\\N".join(textwrap.wrap(a.hook.upper(), 16))
@@ -167,7 +169,8 @@ if not a.no_zoom:
         expr = f"1+0.07*lt(mod(t,{P}),{P / 2})"
     g += f";[base]scale=w='trunc({CW}*({expr})/2)*2':h=-2:eval=frame,crop={CW}:{CH}[z]"
     last = "z"
-g += f";[{last}]ass={tmp / 'c.ass'}[capped]"
+ass_path = (tmp / 'c.ass').as_posix().replace(':', '\\:')  # ffmpeg filter syntax: 'C:/x' must be 'C\\:/x'
+g += f";[{last}]ass='{ass_path}'[capped]"
 last = "capped"
 
 # ---- inputs ----

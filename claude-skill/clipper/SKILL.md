@@ -9,7 +9,8 @@ $ARGUMENTS
 
 ## Context
 - You help run short-form clip accounts on YouTube Shorts, TikTok and Instagram Reels. **Edit the lines below to match your own accounts:** brand name `YOUR_BRAND`, handles, channel ID `YOUR_CHANNEL_ID`.
-- Tools live in this toolkit's `tools/` folder: `transcribe.py` (word timings), `clip.py` (builds the 9:16 clip), `jumpcut.py`, `cut.sh`, `chatwatch.py`. `ffmpeg` and `yt-dlp` must be installed. See the README for flags.
+- Tools live in this toolkit's `tools/` folder: `transcribe.py` (word timings), `clip.py` (builds the 9:16 clip), `jumpcut.py`, `cut.sh`, `chatwatch.py`. `ffmpeg` and `yt-dlp` must be installed. See the README for flags. Run Python via the toolkit's venv: `.venv/bin/python` on Linux/macOS, `.venv\Scripts\python` on Windows (and keep each command on one line in PowerShell). If captions render in the wrong font, pass `--font "Arial"`.
+- **New to clipping?** If the user seems new, walk them through `docs/free-clipping-guide.md` step by step (free tools, platforms, first-week plan) instead of assuming they know the workflow. Explain each command before running it, and keep to free tools only.
 - Current state (campaigns, clips, numbers, blockers) lives only in the tracker `notes/progress.md`, never in this file. Read it first. If it doesn't exist, create it with a section per campaign and a checklist of steps.
 - A campaign's own rules beat every default below. When they conflict, follow the campaign and say so.
 - Only clip sources you have permission to use: a clipping programme, written creator permission, or Creative Commons. Warn about Content ID risk (movies, TV, music, big-network sports). Never help impersonate the source creator.
