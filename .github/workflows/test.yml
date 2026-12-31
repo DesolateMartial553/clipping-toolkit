@@ -45,9 +45,6 @@ jobs:
       - name: Prepare Mac (Homebrew's own "Next steps")
         if: matrix.guide == 'macos'
         run: echo "eval \"\$($(command -v brew) shellenv)\"" >> ~/.zprofile
-      - name: Prepare Windows (agree to winget's terms)
-        if: runner.os == 'Windows'
-        run: winget list --accept-source-agreements | Out-Null
 
       - name: Take the install commands out of the guide
         shell: bash

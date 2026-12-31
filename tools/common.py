@@ -90,7 +90,7 @@ def install_hint():
     if sys.platform == "darwin":
         return "brew install ffmpeg-full   (the plain `ffmpeg` package can't draw captions)"
     if sys.platform == "win32":
-        return "winget install -e --id Gyan.FFmpeg   (then open a NEW terminal)"
+        return "winget install -e --id Gyan.FFmpeg -s winget   (then open a NEW terminal)"
     return "sudo apt install ffmpeg   or   sudo pacman -S ffmpeg"
 
 

@@ -86,7 +86,7 @@ You'll work in a **terminal**: a window where you type commands.
 
 Copy a command from here, paste it (Ctrl+V, on a Mac Cmd+V, in many Linux terminals Ctrl+Shift+V), press Enter, and wait until it's done before the next one.
 
-If it asks for your password, type it and press Enter. Nothing shows up while you type; that's normal. If it asks anything else, press Enter to accept what it suggests. On Windows, type `Y` first.
+If it asks for your password, type it and press Enter. Nothing shows up while you type; that's normal. If it asks anything else, press Enter to accept what it suggests. If Windows opens a window that asks whether an app may make changes to your device, click **Yes**.
 
 ### Step 1: install four things
 
@@ -96,10 +96,10 @@ If it asks for your password, type it and press Enter. Nothing shows up while yo
 
 <!-- test: windows -->
 ```powershell
-winget install -e --id Git.Git
-winget install -e --id Gyan.FFmpeg
-winget install -e --id astral-sh.uv
-winget install -e --id Anomaly.OpenCode
+winget install -e --id Git.Git -s winget
+winget install -e --id Gyan.FFmpeg -s winget
+winget install -e --id astral-sh.uv -s winget
+winget install -e --id Anomaly.OpenCode -s winget
 ```
 
 If Windows doesn't know `winget`, install **App Installer** from the Microsoft Store and try again.
