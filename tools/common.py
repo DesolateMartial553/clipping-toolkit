@@ -4,6 +4,7 @@ Not a command. The other tools import it, so keep them together in the same fold
 """
 import json
 import os
+import platform
 import re
 import shutil
 import subprocess
@@ -84,6 +85,8 @@ def filters(exe):
 
 
 def install_hint():
+    if sys.platform == "darwin" and platform.machine() == "x86_64":  # Homebrew has nothing ready-made for Intel Macs
+        return "curl -fsSL https://pixi.sh/install.sh | sh; ~/.pixi/bin/pixi global install ffmpeg   (then open a NEW terminal)"
     if sys.platform == "darwin":
         return "brew install ffmpeg-full   (the plain `ffmpeg` package can't draw captions)"
     if sys.platform == "win32":

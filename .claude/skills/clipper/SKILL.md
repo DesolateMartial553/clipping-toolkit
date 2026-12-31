@@ -13,7 +13,7 @@ Help the user turn long videos and streams into short vertical clips, post them 
 
 ## Rules that always hold
 
-- **Footage.** Clip only what the user may use: a campaign's own footage, a creator's written permission, Creative Commons, or their own videos. If you don't know, ask. Films, TV, music and big sports are the riskiest. Never pretend to be the creator.
+- **Footage.** Clip only what the user may use: a campaign's own footage, a creator's written permission, Creative Commons, or their own videos. If you don't know, ask. If it's a campaign's footage, ask for that campaign's full rules straight away and write down the ones that matter. Films, TV, music and big sports are the riskiest. Never pretend to be the creator.
 - **Nothing made up.** Every quote has to be in the transcript, word for word. Every number comes from a page or file you have just read. Say what you couldn't check, such as how a clip sounds.
 - **The user publishes.** Never publish, pin, reply or send in a link without their OK for that batch.
 - **Logins, codes, ID checks and payments are the user's job.** Ask, and wait. Never ask for a password, and never work around a login.
@@ -30,7 +30,7 @@ Times are `14:18.5`, `1:02:10` or seconds, counted from the start of the file yo
 1. **Download.** `uv run tools/get.py "URL" ep1` writes `raw/ep1.mp4`. A file the user already has goes into `raw/`.
 2. **Transcribe.** `uv run tools/transcribe.py raw/ep1.mp4` writes `raw/ep1.segments.txt` (the transcript with times) and `raw/ep1.words.json` (for the captions). An hour of video takes 5 to 20 minutes, so say that first. Let it run in the background and don't start it twice. If it gets stopped, carry on with `--from` and the last time it printed.
 3. **Choose moments.** Read all of `raw/ep1.segments.txt`, in parts if it's long. Give each moment a start, an end, the exact words and a hook. Then let the user pick.
-4. **Draft.** `uv run tools/clip.py raw/ep1.mp4 14:18 14:44 clips/ep1-paris.mp4 --hook "He was sure it was Italy" --draft`. Ask the user to watch it. If you can open pictures, take out a frame and read the text on it yourself.
+4. **Draft.** `uv run tools/clip.py raw/ep1.mp4 14:18 14:44 clips/ep1-paris.mp4 --hook "He was sure it was Italy" --draft`. Check it yourself first, if you can open pictures: `uv run tools/look.py clips/ep1-paris.mp4` makes `clips/ep1-paris.look.jpg`, one page with eight pictures. Read the text on them and see that nothing is cut off. Then ask the user to watch it.
 5. **Final.** The same command without `--draft`, with the options it needs. Never post a draft.
 6. **Title and caption.** Title: the hook first, under 60 characters. Caption: end with a question.
 
@@ -55,7 +55,7 @@ Times are `14:18.5`, `1:02:10` or seconds, counted from the start of the file yo
 | `--cta "WHO'S RIGHT?"` | An end card. A question, not "follow me". |
 | `--no-sfx` | No whoosh. **Needed when a campaign doesn't allow added sound.** |
 | `--image-watermark FILE` | The watermark file a campaign gives you. Never recreate it. |
-| `--layout crop` | Fills the frame. Check that game HUDs and face cams survive. |
+| `--layout crop` | Fills the frame and loses the sides. Look first (`uv run tools/look.py raw/ep1.mp4 14:18 14:44`): game HUDs and face cams have to survive. |
 
 `uv run tools/clip.py --help` lists the rest.
 

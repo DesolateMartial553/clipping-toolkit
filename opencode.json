@@ -6,6 +6,8 @@
       "uv run tools/*": "allow",
       ".venv/bin/python tools/*": "allow",
       "ls *": "allow",
+      "dir *": "allow",
+      "Get-ChildItem *": "allow",
       "ffprobe *": "allow",
       "git status *": "allow"
     },

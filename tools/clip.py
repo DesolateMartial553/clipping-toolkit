@@ -418,7 +418,7 @@ def main():
         part.unlink(missing_ok=True)
     print(f"{'DRAFT, not for posting: ' if a.draft else ''}{out} is ready: {made['duration']:.1f} s, "
           f"{made['w']}x{made['h']}, {out.stat().st_size / 1e6:.1f} MB, {layout} layout, "
-          f"{len(lines)} caption lines, {len(whooshes)} whooshes")
+          f"{len(lines)} caption line{'s' * (len(lines) != 1)}, {len(whooshes)} whoosh{'es' * (len(whooshes) != 1)}")
 
 
 if __name__ == "__main__":

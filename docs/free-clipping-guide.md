@@ -104,7 +104,9 @@ winget install -e --id Anomaly.OpenCode
 
 If Windows doesn't know `winget`, install **App Installer** from the Microsoft Store and try again.
 
-**Mac**
+**Mac with an Apple chip**
+
+That's an M1 or newer (most Macs since the end of 2020). Not sure? Click the Apple logo at the top left, then **About This Mac**. If it says **Intel**, use the next block.
 
 You need [Homebrew](https://brew.sh) first: copy the one command from its front page. When it finishes it shows a few "Next steps" commands; run those too. Then:
 
@@ -115,6 +117,18 @@ curl -fsSL https://opencode.ai/v2/install | bash
 ```
 
 It has to be `ffmpeg-full`. The normal `ffmpeg` from Homebrew can't draw captions.
+
+**Mac with an Intel processor**
+
+You need macOS 13 or newer. Don't use Homebrew for this: it no longer has ready-made programs for Intel Macs and would spend hours building them.
+
+<!-- test: intel-mac -->
+```bash
+curl -fsSL https://pixi.sh/install.sh | sh
+~/.pixi/bin/pixi global install git ffmpeg
+curl -LsSf https://astral.sh/uv/install.sh | sh
+curl -fsSL https://opencode.ai/v2/install | bash
+```
 
 **Ubuntu, Debian or Linux Mint**
 
@@ -173,7 +187,7 @@ cd clipping-toolkit
 opencode
 ```
 
-1. Type `/models`, press Enter, and pick one marked **Free**. You need no account and no card. DeepSeek V4.1 Flash Free and Hy4.1 Flash Free don't keep what you type; several of the other free ones may use it for training. The list changes often.
+1. Type `/models`, press Enter, and pick one marked **Free**. You need no account and no card. Good ones right now are **DeepSeek V4.1 Flash** and **Hy4.1 flash**: both did all of step 4 correctly when we tried it (31 December 2026), and neither keeps what you type. Several of the other free ones may use it for training. The list changes often.
 2. Type `/clipper` and press Enter. That loads the clipping instructions. It answers with a short status and asks what to do.
 
 Tell it your channel name and handles once. It saves them in `notes/progress.md`.

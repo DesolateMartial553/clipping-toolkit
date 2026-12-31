@@ -36,6 +36,7 @@ Look at the draft, change what you don't like, then run the last line again with
 | [`tools/get.py`](#getpy-download) | Downloads a source video into `raw/`, in a format every tool here can use. |
 | [`tools/transcribe.py`](#transcribepy-speech-to-text) | Speech to text, on your computer. Gives you a transcript to search and the word times for captions. |
 | [`tools/clip.py`](#clippy-build-the-clip) | Builds the finished 1080x1920 clip: layout, word-by-word captions, hook, zooms, your voice, watermark, even loudness. |
+| [`tools/look.py`](#lookpy-check-a-clip-at-a-glance) | Puts eight pictures from a video on one page, to check a clip or to see what a part of the source shows. |
 | [`tools/jumpcut.py`](#jumpcutpy-cut-out-the-dead-bits) | Joins the good parts of a moment and drops the rest. |
 | [`tools/chatwatch.py`](#chatwatchpy-find-moments-from-live-chat) | Watches a live stream's chat and writes down when it goes wild. |
 | [`tools/cut.sh`](tools/cut.sh) | A plain, fast 9:16 cut with simple subtitles (macOS and Linux). |
@@ -117,6 +118,15 @@ All of it together:
 ```bash
 uv run tools/clip.py raw/ep12.mp4 14:18 14:44 clips/ep12-paris.mp4 --hook "He was sure it was Italy" --tag "STREAMER x GUEST" --watermark "@YourChannel" --zoom-at 14:31.5 --namecard "14:31.5:PARIS, FRANCE" --emphasize 14:31,14:32 --cta "Would you have got it?" --loudnorm
 ```
+
+### look.py: check a clip at a glance
+
+```bash
+uv run tools/look.py clips/ep1-paris.mp4
+uv run tools/look.py raw/ep1.mp4 14:18 14:44
+```
+
+Makes `clips/ep1-paris.look.jpg`, one page with eight pictures from the whole video, or only from the part you name. You see at once whether the text is right and nothing is cut off. An AI assistant that can open pictures uses it to check its own work.
 
 ### jumpcut.py: cut out the dead bits
 

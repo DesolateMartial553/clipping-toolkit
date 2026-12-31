@@ -17,7 +17,7 @@ jobs:
         include:
           - { system: Windows, on: windows-latest, guide: windows, shell: powershell }
           - { system: Mac, on: macos-latest, guide: macos, shell: bash }
-          - { system: Intel Mac, on: macos-15-intel, guide: macos, shell: bash }
+          - { system: Intel Mac, on: macos-15-intel, guide: intel-mac, shell: bash }
           - { system: Ubuntu 22.04, on: ubuntu-latest, image: "ubuntu:22.04", guide: debian, shell: bash }
           - { system: Ubuntu 24.04, on: ubuntu-latest, image: "ubuntu:24.04", guide: debian, shell: bash }
           - { system: Debian 12, on: ubuntu-latest, image: "debian:12", guide: debian, shell: bash }
@@ -32,18 +32,18 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      # What a normal computer already has, plus a voice for the last test.
+      # What a normal computer already has.
       - name: Prepare Linux
         if: matrix.image
         run: |
           case ${{ matrix.guide }} in
-            debian) apt-get update -q && DEBIAN_FRONTEND=noninteractive apt-get install -qy sudo tzdata espeak-ng ;;
-            fedora) dnf install -qy sudo espeak-ng ;;
-            arch) pacman -Syu --noconfirm --noprogressbar sudo espeak-ng ;;
+            debian) apt-get update -q && DEBIAN_FRONTEND=noninteractive apt-get install -qy sudo tzdata ;;
+            fedora) dnf install -qy sudo ;;
+            arch) pacman -Syu --noconfirm --noprogressbar sudo ;;
           esac
           cp -rn /etc/skel/. "$HOME"
       - name: Prepare Mac (Homebrew's own "Next steps")
-        if: runner.os == 'macOS'
+        if: matrix.guide == 'macos'
         run: echo "eval \"\$($(command -v brew) shellenv)\"" >> ~/.zprofile
       - name: Prepare Windows (agree to winget's terms)
         if: runner.os == 'Windows'
@@ -70,6 +70,7 @@ jobs:
           SHELL=${new% *} bash -e install.ps1 < <(yes '')    # presses Enter at every question
           env -i HOME="$HOME" TERM=xterm PATH=/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin $new 'echo "$PATH"' | tail -n 1 | tr : '\n' | tee -a "$GITHUB_PATH"
 
+      - run: git ls-remote https://github.com/DesolateMartial553/clipping-toolkit.git HEAD    # "git clone" needs this to work
       - run: uv run tools/doctor.py --test
       - run: uv run python -m unittest discover -v tests
         if: ${{ !cancelled() }}

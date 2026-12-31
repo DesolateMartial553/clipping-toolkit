@@ -140,7 +140,7 @@ def main():
 
     if not segments:
         print(f"no speech found in {src.name}. If people do talk in it, try a bigger model: small.en")
-    print(f"{len(segments)} lines of speech, {len(words)} words. Read {src.with_suffix('.segments.txt')} to find your moment")
+    print(f"{len(segments)} line{'s' * (len(segments) != 1)} of speech, {len(words)} words. Read {src.with_suffix('.segments.txt')} to find your moment")
 
 
 if __name__ == "__main__":

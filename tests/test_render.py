@@ -29,9 +29,9 @@ def streams(path):
 
 
 def pixels(path, t, *points):
-    """Average colour of 8x8 squares of the frame at time t."""
+    """Average colour of 8x8 squares of the frame at time t (None for a still picture)."""
     v = streams(path)[0]
-    raw = subprocess.run([*FF, "-ss", str(t), "-i", str(path), "-frames:v", "1", "-pix_fmt", "rgb24", "-f", "rawvideo", "-"], capture_output=True, check=True).stdout
+    raw = subprocess.run([*FF, *([] if t is None else ["-ss", str(t)]), "-i", str(path), "-frames:v", "1", "-pix_fmt", "rgb24", "-f", "rawvideo", "-"], capture_output=True, check=True).stdout
     out = []
     for x, y in points:
         square = [raw[3 * ((y + dy) * v["width"] + x + dx) + c] for c in range(3) for dy in range(8) for dx in range(8)]
@@ -185,6 +185,22 @@ class Render(unittest.TestCase):
                 self.assertFalse(out.exists())
         code, said = tool("clip.py", self.src, 3, 60, out, "--draft")
         self.assertEqual((code, "stops there" in said), (0, True), said)
+
+    def test_look_at_a_video(self):
+        """Two seconds of red, then two of blue: the first row of pictures is red, the second blue."""
+        two = self.dir / "two.mp4"
+        subprocess.run([*FF, "-f", "lavfi", "-i", "color=red:s=640x360:r=30:d=2[a];color=blue:s=640x360:r=30:d=2[b];[a][b]concat", "-pix_fmt", "yuv420p", str(two)], check=True)
+        for args, expect, colors in [((), "0:00.2   0:00.8   0:01.2   0:01.8\n  0:02.2   0:02.8   0:03.2   0:03.8", (0, 2)), ((2.5, 99), "0:02.6", (2, 2))]:
+            code, said = tool("look.py", two, *args)
+            self.assertEqual(code, 0, said)
+            self.assertIn(expect, said)
+            page = self.dir / "two.look.jpg"
+            self.assertEqual((streams(page)[0]["width"], streams(page)[0]["height"]), (4 * 480 + 3 * 8, 2 * 270 + 8))
+            for row, main in enumerate(colors):
+                for spot in pixels(page, None, *((x * 488 + 240, row * 278 + 135) for x in range(4))):
+                    self.assertEqual(spot.index(max(spot)), main, (row, spot))
+        code, said = tool("look.py", two, 5)
+        self.assertEqual((code, "later than START" in said), (1, True), said)
 
     def test_jumpcut_into_clip(self):
         cut = self.dir / "cut.mp4"
