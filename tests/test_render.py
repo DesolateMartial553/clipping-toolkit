@@ -19,7 +19,7 @@ RED, GREEN = "0xc82828", "0x28b43c"
 
 def tool(name, *args, cwd=None):
     r = subprocess.run([sys.executable, str(ROOT / "tools" / name), *map(str, args)], capture_output=True, stdin=subprocess.DEVNULL, cwd=cwd)
-    return r.returncode, (r.stdout + r.stderr).decode("utf-8", "replace")
+    return r.returncode, (r.stdout + r.stderr).decode("utf-8", "replace").replace("\r\n", "\n")
 
 
 def streams(path):
